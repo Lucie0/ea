@@ -29,7 +29,7 @@ public class Account {
     private List<Transaction> transactions;
 
     @NotNull
-    @JsonIgnore // pro nezacykleni
+    @JsonIgnore // pro nezacykleni appky -- nezvaldne vypisovat oba seznamy
     private List<User> users;
 
     public Account(Long id, String owner, double balance) {

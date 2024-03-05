@@ -13,6 +13,7 @@ package cz.mendelu.ea.domain.user;
 //4. Prepare `UserController` and methods `getUsers` and `getUserById`.
 //5. No tests yet.
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.mendelu.ea.domain.account.Account;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -35,10 +36,19 @@ public class User {
     private String username;
 
     @NotNull
+    @JsonIgnore
     private List<Account> accounts;
 
+    // pro ziskani ID accountu
+    public List<Long> getAccountIds(){
+        return accounts
+                .stream()
+                .map(Account::getId)
+                .toList();
+    }
+
     public void attachAccount(Account account) {
-        accounts.add(account);
+        this.accounts.add(account);
     }
 
 }
