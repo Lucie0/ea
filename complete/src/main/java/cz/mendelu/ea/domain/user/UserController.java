@@ -3,6 +3,7 @@ package cz.mendelu.ea.domain.user;
 import cz.mendelu.ea.domain.account.AccountService;
 import cz.mendelu.ea.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.utils.response.ArrayResponse;
+import cz.mendelu.ea.utils.response.ObjectResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -39,12 +40,13 @@ public class UserController {
 
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid
-    public UserResponse getUserById(@PathVariable Long id){
+    public ObjectResponse<UserResponse> getUserById(@PathVariable Long id){
+
         User user = userService
                 .getUserById(id)
                 .orElseThrow(NotFoundException::new);
 
-        return new UserResponse(user);
+        return new ObjectResponse<>(new UserResponse(user));
     }
 
     @PostMapping(value = "", produces = "application/json")
