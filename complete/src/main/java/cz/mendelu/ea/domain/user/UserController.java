@@ -1,13 +1,11 @@
 package cz.mendelu.ea.domain.user;
 
+import cz.mendelu.ea.domain.account.AccountService;
 import cz.mendelu.ea.utils.exceptions.NotFoundException;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -18,10 +16,12 @@ import java.util.List;
 public class UserController {
 
     private UserService userService;
+    private AccountService accountService;
 
     @Autowired
-    public UserController(UserService userService){
+    public UserController(UserService userService, AccountService accountService){
         this.userService = userService;
+        this.accountService = accountService;
     }
 
     @GetMapping(value = "", produces = "application/json")
@@ -40,6 +40,18 @@ public class UserController {
         User user = userService
                 .getUserById(id)
                 .orElseThrow(NotFoundException::new);
+
+        return new UserResponse(user);
+    }
+
+    @PostMapping(value = "", produces = "application/json")
+    @Valid
+    public UserResponse createUser(@RequestBody @Valid UserRequest userRequest){
+        User user = new User();
+
+        userRequest.toUser(user, accountService);
+
+//      todo  userService.createUser(user);
 
         return new UserResponse(user);
     }
