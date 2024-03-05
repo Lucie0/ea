@@ -24,7 +24,7 @@ public class UserResponse {
     private String username;
 
     @NotNull
-    @JsonIgnore
+//    @JsonIgnore
     private List<Long> accountIds;
 
     public UserResponse (User user) {

@@ -22,9 +22,9 @@ public class UserService {
     @Autowired
     public UserService(AccountService accountService){
         this.users = new ArrayList<>();
-        User user1 = new User(-1L, "name","Username", new ArrayList<>());
+        User user1 = new User(1L, "name","Username", new ArrayList<>());
         users.add(user1);
-        users.add(new User(-1L, "name2","Username2", new ArrayList<Account>()));
+        users.add(new User(2L, "name2","Username2", new ArrayList<>()));
 
         accountService.getAccount(1L).ifPresent(account -> {
             user1.attachAccount(account);
