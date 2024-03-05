@@ -1,6 +1,5 @@
-package cz.mendelu.ea.domain.acount;
+package cz.mendelu.ea.domain.account;
 
-import cz.mendelu.ea.domain.account.Account;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import org.junit.jupiter.api.BeforeEach;
@@ -138,6 +137,13 @@ public class AccountIntegrationTest {
                 .delete("/accounts/1")
         .then()
                 .statusCode(204);
+
+        // pro jistotu, ze jsme account urcite smazali
+        given()
+        .when()
+                .get("/accounts/1")
+        .then()
+                .statusCode(404);
     }
 
 }
