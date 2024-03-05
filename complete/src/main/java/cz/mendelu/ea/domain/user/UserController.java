@@ -51,14 +51,14 @@ public class UserController {
 
     @PostMapping(value = "", produces = "application/json")
     @Valid
-    public UserResponse createUser(@RequestBody @Valid UserRequest userRequest){
+    public ObjectResponse<UserResponse> createUser(@RequestBody @Valid UserRequest userRequest){
         User user = new User();
 
         userRequest.toUser(user, accountService);
 
 //      todo  userService.createUser(user);
 
-        return new UserResponse(user);
+        return new ObjectResponse<>(new UserResponse(user));
     }
 
 }
