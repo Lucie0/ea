@@ -1,5 +1,6 @@
 package cz.mendelu.ea.domain.account;
 
+import cz.mendelu.ea.domain.user.User;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
