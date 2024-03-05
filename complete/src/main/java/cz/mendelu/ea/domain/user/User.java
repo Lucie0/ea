@@ -22,6 +22,7 @@ import lombok.Data;
 
 import java.util.List;
 
+// ma jen svoje puvodni datove atributy
 @Data
 @AllArgsConstructor
 public class User {
@@ -39,16 +40,18 @@ public class User {
     @JsonIgnore
     private List<Account> accounts;
 
-    // pro ziskani ID accountu
-    public List<Long> getAccountIds(){
-        return accounts
-                .stream()
-                .map(Account::getId)
-                .toList();
-    }
-
     public void attachAccount(Account account) {
         this.accounts.add(account);
     }
+
+
+    // jiz nepotrbujeme
+    // pro ziskani ID accountu
+//    public List<Long> getAccountIds(){
+//        return accounts
+//                .stream()
+//                .map(Account::getId)
+//                .toList();
+//    }
 
 }

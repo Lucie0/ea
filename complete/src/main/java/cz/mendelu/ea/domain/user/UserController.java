@@ -26,17 +26,22 @@ public class UserController {
 
     @GetMapping(value = "", produces = "application/json")
     @Valid
-    public List<User> getUsers(){
+    public List<UserResponse> getUsers(){
         return userService
-                .getAllUsers();
+                .getAllUsers()
+                .stream()
+                .map(UserResponse::new) // premapovani na UserResponse, pretvoreni na jinou tridu
+                .toList();
     }
 
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid
-    public User getUserById(@PathVariable Long id){
-        return userService
+    public UserResponse getUserById(@PathVariable Long id){
+        User user = userService
                 .getUserById(id)
                 .orElseThrow(NotFoundException::new);
+
+        return new UserResponse(user);
     }
 
 }
