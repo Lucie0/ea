@@ -2,6 +2,7 @@ package cz.mendelu.ea.domain.user;
 
 import cz.mendelu.ea.domain.account.AccountService;
 import cz.mendelu.ea.utils.exceptions.NotFoundException;
+import cz.mendelu.ea.utils.response.ArrayResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -26,12 +27,14 @@ public class UserController {
 
     @GetMapping(value = "", produces = "application/json")
     @Valid
-    public List<UserResponse> getUsers(){
-        return userService
+    public ArrayResponse<UserResponse> getUsers(){
+        var userResponses =  userService
                 .getAllUsers()
                 .stream()
                 .map(UserResponse::new) // premapovani na UserResponse, pretvoreni na jinou tridu
                 .toList();
+
+        return new ArrayResponse<>(userResponses, userResponses.size());
     }
 
     @GetMapping(value = "/{id}", produces = "application/json")
