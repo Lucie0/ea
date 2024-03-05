@@ -1,5 +1,6 @@
 package cz.mendelu.ea.domain.account;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.mendelu.ea.domain.transaction.Transaction;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
@@ -23,6 +24,7 @@ public class Account {
     private double balance;
 
     @NotNull
+    @JsonIgnore
     private List<Transaction> transactions;
 
     public Account(Long id, String owner, double balance) {
@@ -30,5 +32,9 @@ public class Account {
         this.owner = owner;
         this.balance = balance;
         this.transactions = new ArrayList<>();
+    }
+
+    public int getTransactionCount() {
+        return transactions.size();
     }
 }
