@@ -5,8 +5,10 @@ import cz.mendelu.ea.projectTimetables.domain.subject.SubjectService;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
 import org.hibernate.validator.constraints.Length;
 
+@Data
 public class TeacherRequest {
     @NotNull
     @Length(min = 3)

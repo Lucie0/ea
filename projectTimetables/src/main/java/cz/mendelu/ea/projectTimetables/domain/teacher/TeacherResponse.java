@@ -3,8 +3,10 @@ package cz.mendelu.ea.projectTimetables.domain.teacher;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
 import org.hibernate.validator.constraints.Length;
 
+@Data
 public class TeacherResponse {
 
     @NotNull
