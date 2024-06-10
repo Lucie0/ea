@@ -1,17 +1,20 @@
 package cz.mendelu.ea.projectTimetables.domain.subject;
 
 
-import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
-import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
-import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
-import jakarta.validation.Valid;
+import io.restassured.RestAssured;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.http.HttpStatus;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.web.bind.annotation.*;
+
+import static io.restassured.RestAssured.given;
+import static io.restassured.RestAssured.when;
+import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.hamcrest.Matchers.is;
 
 @ActiveProfiles("test")
 @ExtendWith(SpringExtension.class)
@@ -19,6 +22,29 @@ import org.springframework.web.bind.annotation.*;
 @Sql("/test-data/cleanup.sql")
 @Sql("/test-data/base-data.sql")
 public class SubjectIntegrationTest {
+
+
+    private final static String BASE_URI = "http://localhost";
+
+    @LocalServerPort
+    private int port;
+
+    @BeforeEach
+    public void configureRestAssured() {
+        RestAssured.baseURI = BASE_URI;
+        RestAssured.port = port;
+    }
+
+//    @Test
+//    public void testGetById() {
+//        when()
+//                .get("/fearhouses/1")
+//                .then()
+//                .statusCode(200)
+//                .body("content.id", is(1))
+//                .body("content.name", is("FearHouse"))
+//                .body("content.ghostIds", containsInAnyOrder("292a485f-a56a-4938-8f1a-bbbbbbbbbbb1", "292a485f-a56a-4938-8f1a-bbbbbbbbbbb2"));
+//    }
 
 //    //
 //    //- GET seznamy
@@ -30,6 +56,18 @@ public class SubjectIntegrationTest {
 //                SubjectResponse::new
 //        );
 //    }
+    @Test
+    public void testGetAllSubjects(){
+        when()
+                .get("/subjects")
+        .then()
+                .statusCode(200)
+                .body("items[0].id", is(1))
+                .body("items[1].id", is(2))
+                .body("items[2].id", is(3))
+                .body("items[3].id", is(4))
+                .body("count", is(4));
+    }
 //
 //    @GetMapping(value = "/{id}", produces = "application/json")
 //    @Valid
@@ -40,6 +78,34 @@ public class SubjectIntegrationTest {
 //                SubjectResponse::new
 //        );
 //    }
+
+    @Test
+    public void testGetById() {
+        when()
+                .get("/subjects/1")
+        .then()
+                .statusCode(200)
+                .body("content.id", is(1))
+                .body("content.name", is("sub1"))
+                .body("content.code", is("EBC-SUB1"));
+    }
+
+    @Test
+    public void testGetById_NotFound() {
+        when()
+                .get("/subjects/999")
+        .then()
+                .statusCode(404);
+    }
+
+    @Test
+    public void testGetById_BadRequest() {
+        when()
+                .get("/subjects/e")
+        .then()
+                .statusCode(400);
+    }
+
 //
 //    @PostMapping(value = "", produces = "application/json")
 //    @ResponseStatus(HttpStatus.CREATED)
@@ -52,6 +118,31 @@ public class SubjectIntegrationTest {
 //                SubjectResponse::new
 //        );
 //    }
+
+    //@Test
+    //    public void testCreateAccount_BadRequest() {
+    //        var newStudent = new AccountRequest(null, "New account");
+    //
+    //        given()
+    //                .contentType(ContentType.JSON)
+    //                .body(newStudent)
+    //        .when()
+    //                .post("/accounts")
+    //        .then()
+    //                .statusCode(400);
+    //    }
+
+    @Test
+    public void testCreateSubject() {
+        given()
+        .when()
+                .get("/subjects/1")
+        .then()
+                .statusCode(200)
+                .body("content.id", is(1))
+                .body("content.name", is("sub1"))
+                .body("content.code", is("EBC-SUB1"));
+    }
 //
 //    // todo DELETE Subject
 //    //  potreba smazat takovy predmet i ze vsech navazanych rozvrhovych akci

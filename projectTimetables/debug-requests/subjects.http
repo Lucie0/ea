@@ -1,0 +1,11 @@
+### GET all subjects
+GET http://localhost:8090/subjects
+
+### POST new Subject -- VALID
+POST http://localhost:8090/subjects
+Content-Type: application/json
+
+{
+  "name":"sub5",
+  "code":"ebc-sub5"
+}

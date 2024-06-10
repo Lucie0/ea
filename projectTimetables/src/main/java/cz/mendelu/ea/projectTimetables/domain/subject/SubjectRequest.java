@@ -18,6 +18,7 @@ public class SubjectRequest {
 
     // to Subject
     public void toSubject(Subject subject, SubjectService subjectService){
+        subject.setId(-1L);
         subject.setName(this.name);
         subject.setCode(this.code);
         // todo jeste neco potreba?
