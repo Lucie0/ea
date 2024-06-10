@@ -1,0 +1,66 @@
+package cz.mendelu.ea.projectTimetables.domain.classroom;
+
+import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
+import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
+import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("classrooms")
+@Validated
+public class ClassroomController {
+    // services
+    private final ClassroomService classroomService;
+
+    // constructor with autowired
+    @Autowired
+    public ClassroomController(ClassroomService classroomService){
+        this.classroomService = classroomService;
+    }
+
+    // endpoints
+    //- GET seznamy
+    @GetMapping(value = "", produces = "application/json")
+    @Valid
+    public ArrayResponse<ClassroomResponse> getAllClassrooms() {
+        return ArrayResponse.of(
+                classroomService.getAllClassrooms(),
+                ClassroomResponse::new
+        );
+    }
+
+    @GetMapping(value = "/{id}", produces = "application/json")
+    @Valid
+    public ObjectResponse<ClassroomResponse> getClassroomById(@PathVariable Long id){
+        Classroom classroom = classroomService.getClassroomById(id).orElseThrow(NotFoundException::new);
+        return ObjectResponse.of(
+                classroom,
+                ClassroomResponse::new
+        );
+    }
+
+    @PostMapping(value = "", produces = "application/json")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Valid
+    public ObjectResponse<ClassroomResponse> createClassroom(@RequestBody @Valid ClassroomRequest classroomRequest){
+        Classroom classroom = new Classroom();
+        classroomRequest.toClassroom(classroom, classroomService);
+        return ObjectResponse.of(
+                classroom,
+                ClassroomResponse::new
+        );
+    }
+
+    // todo DELETE Classroom
+    //  potreba smazat takovou ucebnu i ze vsech navazanych rozvrhovych akci
+//    @DeleteMapping("/{id}")
+//    @ResponseStatus(HttpStatus.NO_CONTENT)
+//    @Valid
+//    public void deleteClassroom(@PathVariable String id) {
+//        // Delete the user in this method with the id.
+//    }
+}

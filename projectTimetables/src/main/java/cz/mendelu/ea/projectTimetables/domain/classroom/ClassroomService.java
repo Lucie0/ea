@@ -1,0 +1,36 @@
+package cz.mendelu.ea.projectTimetables.domain.classroom;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class ClassroomService {
+    // repository
+    private final ClassroomRepository repository;
+    // constructor
+
+    @Autowired
+    public ClassroomService(ClassroomRepository classroomRepository) {
+        this.repository = classroomRepository;
+    }
+
+    // fuctions
+    public List<Classroom> getAllClassrooms(){
+        List<Classroom> list = new ArrayList<>();
+        repository.findAll().forEach(list::add);
+
+        return list;
+    }
+
+    public Optional<Classroom> getClassroomById(Long id) {
+        return repository.findById(id);
+    }
+
+    public Classroom createClassroom(Classroom classroom){
+        return repository.save(classroom);
+    }
+}
