@@ -53,11 +53,11 @@ public class Seeder {
 
         Teacher t1 = new Teacher(1L, "Abb", "bbb");
         teacherService.createTeacher(t1);
-        Teacher t2 = new Teacher(1L, "BBB", "bbb");
+        Teacher t2 = new Teacher(3L, "BBB", "bbb");
         teacherService.createTeacher(t2);
-        Teacher t3 = new Teacher(1L, "ccc", "bbb");
+        Teacher t3 = new Teacher(6L, "ccc", "bbb");
         teacherService.createTeacher(t3);
-        Teacher t4 = new Teacher(1L, "ddd", "DDd");
+        Teacher t4 = new Teacher(7L, "ddd", "DDd");
         teacherService.createTeacher(t4);
 
         Classroom c1 = new Classroom(1L, "Q01", "poslucharna", "velka poslucharna", 400);
