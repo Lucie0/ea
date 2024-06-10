@@ -32,8 +32,6 @@ public class SubjectService {
     }
 
     public Subject createSubject(Subject subject){
-        System.out.println(subject);
-        // todo proc se mi neuklada ID?
         return repository.save(subject);
     }
 }

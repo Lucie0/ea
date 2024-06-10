@@ -32,8 +32,6 @@ public class TeacherService {
     }
 
     public Teacher createTeacher(Teacher teacher){
-        System.out.println(teacher);
-        // todo proc se mi neuklada ID?
         return repository.save(teacher);
     }
 }

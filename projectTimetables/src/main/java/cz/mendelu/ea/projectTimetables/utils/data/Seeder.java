@@ -35,7 +35,6 @@ public class Seeder {
         }
 
         // else
-// todo seed data
         Subject s1 = new Subject(1L, "sub1", "EBC-SUB1");
         subjectService.createSubject(s1);
         Subject s2 = new Subject(2L, "sub2", "EBC-SUB2");
