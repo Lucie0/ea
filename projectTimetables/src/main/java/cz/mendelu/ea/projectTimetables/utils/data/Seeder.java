@@ -42,25 +42,25 @@ public class Seeder {
         }
 
         // else
-        Subject s1 = new Subject(1L, "sub1", "EBC-SUB1");
+        Subject s1 = new Subject("sub1", "EBC-SUB1");
         subjectService.createSubject(s1);
-        Subject s2 = new Subject(2L, "sub2", "EBC-SUB2");
+        Subject s2 = new Subject("sub2", "EBC-SUB2");
         subjectService.createSubject(s2);
-        Subject s3 = new Subject(3L, "sub3", "EBC-SUB3");
+        Subject s3 = new Subject("sub3", "EBC-SUB3");
         subjectService.createSubject(s3);
-        Subject s4 = new Subject(7L, "sub4", "EBC-SUB4");
+        Subject s4 = new Subject("sub4", "EBC-SUB4");
         subjectService.createSubject(s4);
 
-        Teacher t1 = new Teacher(1L, "Abb", "bbb");
+        Teacher t1 = Teacher.builder().firstName("Aaa").lastName("Aaaa").build();
         teacherService.createTeacher(t1);
-        Teacher t2 = new Teacher(3L, "BBB", "bbb");
+        Teacher t2 = new Teacher("BBB", "bbb");
         teacherService.createTeacher(t2);
-        Teacher t3 = new Teacher(6L, "ccc", "bbb");
+        Teacher t3 = new Teacher("ccc", "bbb");
         teacherService.createTeacher(t3);
-        Teacher t4 = new Teacher(7L, "ddd", "DDd");
+        Teacher t4 = new Teacher("ddd", "DDd");
         teacherService.createTeacher(t4);
 
-        Classroom c1 = new Classroom(1L, "Q01", "poslucharna", "velka poslucharna", 400);
+        Classroom c1 = new Classroom("Q01", "poslucharna", "velka poslucharna", 400);
         classroomService.createClassroom(c1);
 
         log.info("--- Default data seeded ---");

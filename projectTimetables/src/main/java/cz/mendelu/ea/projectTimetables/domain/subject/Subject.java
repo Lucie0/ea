@@ -8,6 +8,8 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import org.springframework.lang.Nullable;
 
 //Predmet
 //- id      id
@@ -16,12 +18,10 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
 public class Subject {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @NotNull
     private Long id;
 
     // Formalni jazyky a prekladace
@@ -31,4 +31,9 @@ public class Subject {
     // EBC-FJP
     @NotNull
     private String code;
+
+    public Subject(String name, String code){
+        this.name = name;
+        this.code = code;
+    }
 }

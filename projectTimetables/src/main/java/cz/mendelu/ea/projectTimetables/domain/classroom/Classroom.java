@@ -9,6 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.hibernate.validator.constraints.Length;
 
 //Ucebna
@@ -26,7 +27,6 @@ public class Classroom {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @NotNull
     private Long id;
 
     // Q01
@@ -55,6 +55,11 @@ public class Classroom {
 //        this.name = name;
 //    }
 
-    // todo constructor
+    public Classroom(String specification, String type, String purpose, int capacity){
+        this.specification = specification;
+        this.type = type;
+        this.purpose = purpose;
+        this.capacity = capacity;
+    }
 
 }

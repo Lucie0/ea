@@ -2,6 +2,7 @@ package cz.mendelu.ea.projectTimetables.domain.subject;
 
 
 import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -134,14 +135,23 @@ public class SubjectIntegrationTest {
 
     @Test
     public void testCreateSubject() {
+        var newSubject = new SubjectRequest("test_name", "test_code");
+
         given()
+                .contentType(ContentType.JSON)
+                .body(newSubject)
         .when()
-                .get("/subjects/1")
+                .post("/subjects")
+        .then()
+                .statusCode(201);
+
+        when()
+                .get("/subjects/5")
         .then()
                 .statusCode(200)
-                .body("content.id", is(1))
-                .body("content.name", is("sub1"))
-                .body("content.code", is("EBC-SUB1"));
+                .body("content.id", is(5))
+                .body("content.name", is("test_name"))
+                .body("content.code", is("test_code"));
     }
 //
 //    // todo DELETE Subject
