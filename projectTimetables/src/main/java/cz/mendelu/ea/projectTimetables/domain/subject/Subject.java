@@ -1,15 +1,16 @@
 package cz.mendelu.ea.projectTimetables.domain.subject;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import cz.mendelu.ea.projectTimetables.domain.scheduleAction.ScheduleAction;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.lang.Nullable;
+
+import java.util.List;
 
 //Predmet
 //- id      id
@@ -32,8 +33,19 @@ public class Subject {
     @NotNull
     private String code;
 
+    @OneToMany(mappedBy = "subject")
+    @JsonIgnore
+    private List<ScheduleAction> scheduleActionList;
+
     public Subject(String name, String code){
         this.name = name;
         this.code = code;
+    }
+
+    public String toString(){
+        return "Subject ["+
+                name +", " +
+                code +
+                "]";
     }
 }

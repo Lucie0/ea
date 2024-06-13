@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="1" author="LP">
+        <createTable tableName="schedule_action">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false" />
+            </column>
+            <column name="teacher_id" type="bigint"/>
+            <column name="subject_id" type="bigint"/>
+            <column name="classroom_id" type="bigint"/>
+            <column name="time_from" type="time"/>
+            <column name="time_to" type="time"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>
+
+<!--        / teacher id-->
+<!--        // subject id-->
+<!--        // classroom id-->
+<!--        // time from-->
+<!--        // time to-->

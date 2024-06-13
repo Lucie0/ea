@@ -1,6 +1,8 @@
 package cz.mendelu.ea.projectTimetables.domain.classroom;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.mendelu.ea.projectTimetables.domain.purpose.Purpose;
+import cz.mendelu.ea.projectTimetables.domain.scheduleAction.ScheduleAction;
 import cz.mendelu.ea.projectTimetables.domain.type.Type;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
@@ -10,6 +12,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.validator.constraints.Length;
+
+import java.util.List;
 
 //Ucebna
 //- id                  id
@@ -47,6 +51,10 @@ public class Classroom {
     @Min(0)
     private int capacity;
 
+    @OneToMany(mappedBy = "classroom")
+    @JsonIgnore
+    private List<ScheduleAction> scheduleActionList;
+
 //    @OneToMany(mappedBy = "fearHouse")
 //    List<Ghost> ghosts;
 
@@ -55,11 +63,19 @@ public class Classroom {
 //        this.name = name;
 //    }
 
-    public Classroom(String specification, Type type, Purpose purpose, int capacity){
+    public Classroom(String specification, int capacity, Type type, Purpose purpose){
         this.specification = specification;
         this.type = type;
         this.purpose = purpose;
         this.capacity = capacity;
+    }
+    public String toString(){
+        return "Classroom ["+
+                specification +", " +
+                type + "," +
+                purpose + ", " +
+                capacity +
+                "]";
     }
 
 }

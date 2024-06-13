@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 
@@ -32,5 +33,8 @@ public class ClassroomService {
 
     public Classroom createClassroom(Classroom classroom){
         return repository.save(classroom);
+    }
+    public Iterable<Classroom> createClassroom(List<Classroom> classrooms){
+        return repository.saveAll(classrooms);
     }
 }

@@ -1,13 +1,14 @@
 package cz.mendelu.ea.projectTimetables.domain.teacher;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import cz.mendelu.ea.projectTimetables.domain.scheduleAction.ScheduleAction;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 import org.springframework.lang.NonNull;
+
+import java.util.List;
 
 //Ucitel
 //- id          id
@@ -33,8 +34,20 @@ public class Teacher {
     @Length(min = 2)
     private String lastName;
 
+    @OneToMany(mappedBy = "teacher")
+    @JsonIgnore
+    private List<ScheduleAction> scheduleActionList;
+
     public Teacher(String firstName, String lastName){
         this.firstName = firstName;
         this.lastName = lastName;
     }
+
+    public String toString(){
+        return "Teacher [" +
+                firstName + ", " +
+                lastName +
+                "]";
+    }
+
 }

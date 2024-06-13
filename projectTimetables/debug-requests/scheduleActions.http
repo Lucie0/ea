@@ -1,0 +1,17 @@
+### GET all scheduleActions
+GET http://localhost:8090/scheduleActions/
+
+### GET schedule action 1
+GET http://localhost:8090/scheduleActions/1
+
+### POST new ScheduleAction-- VALID
+POST http://localhost:8090/scheduleActions
+Content-Type: application/json
+
+{
+  "teacher_id": 1,
+  "subject_id": 1,
+  "classroom_id": 2,
+  "timeFrom": "08:00:00",
+  "timeTo": "08:45:00"
+}

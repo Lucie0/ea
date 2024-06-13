@@ -1,5 +1,6 @@
 package cz.mendelu.ea.projectTimetables.domain.purpose;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.mendelu.ea.projectTimetables.domain.classroom.Classroom;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
@@ -25,10 +26,15 @@ public class Purpose {
     private String name;
 
     @OneToMany(mappedBy = "purpose")
+    @JsonIgnore
     private List<Classroom> classroomList;
 
     public Purpose(String name){
         this.name = name;
+    }
+
+    public String toString(){
+        return "Purpose [" + name + "]";
     }
 
 }
