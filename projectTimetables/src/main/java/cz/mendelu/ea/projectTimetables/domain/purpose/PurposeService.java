@@ -1,0 +1,35 @@
+package cz.mendelu.ea.projectTimetables.domain.purpose;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+public class PurposeService {
+    // repository
+    private final PurposeRepository repository;
+
+    // constructor
+    @Autowired
+    public PurposeService(PurposeRepository repository){
+        this.repository = repository;
+    }
+
+    // functions
+    public List<Purpose> getAllPurposes(){
+        List<Purpose> list = new ArrayList<>();
+        repository.findAll().forEach(list::add);
+
+        return list;
+    }
+
+    public List<Purpose> getAutocomplete(String searchString){
+        System.out.println(searchString);
+        List<Purpose> list = new ArrayList<>();
+        repository.findPurposeByNameContainsIgnoreCase(searchString).forEach(list::add);
+
+        return list;
+    }
+}

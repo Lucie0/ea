@@ -63,6 +63,21 @@ public class Seeder {
         Classroom c1 = new Classroom("Q01", "poslucharna", "velka poslucharna", 400);
         classroomService.createClassroom(c1);
 
+        //Posluchárna velká
+        //Učebna počítačová
+        //Laboratoř
+        //Učebna, cvičebna, malá posluchárna
+        //Učebna specializovaná
+        //Zasedací a společenská místnost
+
+        //101 - Posluchárna
+        //102 - Cvičebna
+        //103 - Laboratoř
+        //110 - Zasedací místnost pedagogů
+        //116 - Zasedací místnost zaměstnanců
+        //134 - Knihovna
+
+
         log.info("--- Default data seeded ---");
     }
 
