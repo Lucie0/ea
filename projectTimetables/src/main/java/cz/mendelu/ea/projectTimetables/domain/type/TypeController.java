@@ -27,7 +27,7 @@ public class TypeController {
     }
 
     // endpoints
-    @GetMapping(value = "", produces = "application/json")
+    @GetMapping(value = {"","/"}, produces = "application/json")
     @Valid
     public ArrayResponse<TypeResponse> getAllTypes() {
         return ArrayResponse.of(
@@ -39,7 +39,7 @@ public class TypeController {
     @GetMapping(value = "/autocomplete", produces = "application/json")
     @ResponseBody
     @Valid
-    public ArrayResponse<TypeResponse> getTypeAutocomplete(@RequestParam("query") String searchString){
+    public ArrayResponse<TypeResponse> getTypeAutocomplete(@RequestParam String searchString){
         return ArrayResponse.of(
                 typeService.getAutocomplete(searchString),
                 TypeResponse::new

@@ -44,7 +44,7 @@ public class TeacherController {
     }
 
     //- POST novy ucitel
-    @PostMapping(value = "", produces = "application/json")
+    @PostMapping(value = {"","/"}, produces = "application/json")
     @ResponseStatus(HttpStatus.CREATED)
     @Valid
     public ObjectResponse<TeacherResponse> createTeacher(@RequestBody @Valid TeacherRequest teacherRequest){

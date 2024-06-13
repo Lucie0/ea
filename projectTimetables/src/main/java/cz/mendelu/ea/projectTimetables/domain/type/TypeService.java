@@ -27,7 +27,7 @@ public class TypeService {
     }
 
     public List<Type> getAutocomplete(String searchString){
-        System.out.println(searchString);
+//        System.out.println(searchString);
         List<Type> list = new ArrayList<>();
         repository.findTypeByNameContainsIgnoreCase(searchString).forEach(list::add);
 

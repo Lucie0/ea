@@ -20,7 +20,7 @@ public class PurposeController {
     }
 
     // endpoints
-    @GetMapping(value = "", produces = "application/json")
+    @GetMapping(value = {"","/"}, produces = "application/json")
     @Valid
     public ArrayResponse<PurposeResponse> getAllTypes() {
         return ArrayResponse.of(

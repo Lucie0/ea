@@ -26,7 +26,7 @@ public class SubjectController {
 
     // endpoints
     //- GET seznamy
-    @GetMapping(value = "", produces = "application/json")
+    @GetMapping(value = {"","/"}, produces = "application/json")
     @Valid
     public ArrayResponse<SubjectResponse> getAllSubjects() {
         return ArrayResponse.of(

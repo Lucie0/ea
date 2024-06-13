@@ -30,7 +30,7 @@ public class ClassroomController {
 
     // endpoints
     //- GET seznamy
-    @GetMapping(value = "", produces = "application/json")
+    @GetMapping(value = {"","/"}, produces = "application/json")
     @Valid
     public ArrayResponse<ClassroomResponse> getAllClassrooms() {
         return ArrayResponse.of(
