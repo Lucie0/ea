@@ -1,8 +1,6 @@
 package cz.mendelu.ea.projectTimetables.domain.classroom;
 
-import cz.mendelu.ea.projectTimetables.domain.purpose.Purpose;
 import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeService;
-import cz.mendelu.ea.projectTimetables.domain.type.Type;
 import cz.mendelu.ea.projectTimetables.domain.type.TypeService;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;

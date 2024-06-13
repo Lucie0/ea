@@ -48,10 +48,11 @@ public class TeacherController {
     @ResponseStatus(HttpStatus.CREATED)
     @Valid
     public ObjectResponse<TeacherResponse> createTeacher(@RequestBody @Valid TeacherRequest teacherRequest){
-        Teacher teacher= new Teacher();
+        Teacher teacher = new Teacher();
         teacherRequest.toTeacher(teacher, teacherService);
+
         return ObjectResponse.of(
-                teacher,
+                teacherService.createTeacher(teacher),
                 TeacherResponse::new
         );
     }

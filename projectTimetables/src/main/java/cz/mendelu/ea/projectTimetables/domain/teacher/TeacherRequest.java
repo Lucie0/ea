@@ -24,5 +24,10 @@ public class TeacherRequest {
         teacher.setLastName(this.lastName);
         // todo jeste neco potreba?
     }
+
+    public TeacherRequest(String firstName, String lastName){
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
 }
 

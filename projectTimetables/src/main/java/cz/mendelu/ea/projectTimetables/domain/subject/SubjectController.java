@@ -51,10 +51,9 @@ public class SubjectController {
     public ObjectResponse<SubjectResponse> createSubject(@RequestBody @Valid SubjectRequest subjectRequest){
         Subject subject = new Subject();
         subjectRequest.toSubject(subject, subjectService);
-        Subject newS = subjectService.createSubject(subject);
 
         return ObjectResponse.of(
-                newS,
+                subjectService.createSubject(subject),
                 SubjectResponse::new
         );
     }
