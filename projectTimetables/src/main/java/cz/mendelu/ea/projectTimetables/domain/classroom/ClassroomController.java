@@ -1,5 +1,7 @@
 package cz.mendelu.ea.projectTimetables.domain.classroom;
 
+import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeService;
+import cz.mendelu.ea.projectTimetables.domain.type.TypeService;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
@@ -15,11 +17,15 @@ import org.springframework.web.bind.annotation.*;
 public class ClassroomController {
     // services
     private final ClassroomService classroomService;
+    private final TypeService typeService;
+    private final PurposeService purposeService;
 
     // constructor with autowired
     @Autowired
-    public ClassroomController(ClassroomService classroomService){
+    public ClassroomController(ClassroomService classroomService, TypeService typeService, PurposeService purposeService){
         this.classroomService = classroomService;
+        this.typeService = typeService;
+        this.purposeService = purposeService;
     }
 
     // endpoints
@@ -48,7 +54,7 @@ public class ClassroomController {
     @Valid
     public ObjectResponse<ClassroomResponse> createClassroom(@RequestBody @Valid ClassroomRequest classroomRequest){
         Classroom classroom = new Classroom();
-        classroomRequest.toClassroom(classroom, classroomService);
+        classroomRequest.toClassroom(classroom, typeService, purposeService);
         return ObjectResponse.of(
                 classroom,
                 ClassroomResponse::new

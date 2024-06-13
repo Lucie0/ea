@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PurposeService {
@@ -31,6 +32,10 @@ public class PurposeService {
         repository.findPurposeByNameContainsIgnoreCase(searchString).forEach(list::add);
 
         return list;
+    }
+
+    public Optional<Purpose> getById(Long id){
+        return repository.findById(id);
     }
 
     public void createPurpose(Purpose purpose) {

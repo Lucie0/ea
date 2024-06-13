@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class TypeService {
@@ -31,6 +32,10 @@ public class TypeService {
         repository.findTypeByNameContainsIgnoreCase(searchString).forEach(list::add);
 
         return list;
+    }
+
+    public Optional<Type> getById(Long id){
+        return repository.findById(id);
     }
 
     public void createType(Type type){
