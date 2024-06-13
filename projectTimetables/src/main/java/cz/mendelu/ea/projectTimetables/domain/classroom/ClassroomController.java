@@ -49,17 +49,17 @@ public class ClassroomController {
         );
     }
 
-    @PostMapping(value = "", produces = "application/json")
-    @ResponseStatus(HttpStatus.CREATED)
-    @Valid
-    public ObjectResponse<ClassroomResponse> createClassroom(@RequestBody @Valid ClassroomRequest classroomRequest){
-        Classroom classroom = new Classroom();
-        classroomRequest.toClassroom(classroom, typeService, purposeService);
-        return ObjectResponse.of(
-                classroom,
-                ClassroomResponse::new
-        );
-    }
+//    @PostMapping(value = "", produces = "application/json")
+//    @ResponseStatus(HttpStatus.CREATED)
+//    @Valid
+//    public ObjectResponse<ClassroomResponse> createClassroom(@RequestBody @Valid ClassroomRequest classroomRequest){
+//        Classroom classroom = new Classroom();
+//        classroomRequest.toClassroom(classroom, typeService, purposeService);
+//        return ObjectResponse.of(
+//                classroom,
+//                ClassroomResponse::new
+//        );
+//    }
 
     // todo DELETE Classroom
     //  potreba smazat takovou ucebnu i ze vsech navazanych rozvrhovych akci
@@ -69,4 +69,8 @@ public class ClassroomController {
 //    public void deleteClassroom(@PathVariable String id) {
 //        // Delete the user in this method with the id.
 //    }
+
+    // dle jmena
+    // dle typu
+    // dle ucelu
 }

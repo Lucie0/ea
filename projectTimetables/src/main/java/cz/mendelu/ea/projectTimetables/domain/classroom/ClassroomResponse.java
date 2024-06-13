@@ -20,7 +20,6 @@ public class ClassroomResponse {
     private String specification;
 
     // poslucharna velka
-    @NotNull
     private Long type_id;
 
     private String type = "";
@@ -41,8 +40,13 @@ public class ClassroomResponse {
         this.specification = classroom.getSpecification();
         this.purpose_id = classroom.getPurpose().getId();
         this.purpose = classroom.getPurpose().getName();
-        this.type_id = classroom.getType().getId();
-        this.type = classroom.getType().getName();
+        if (classroom.getType() != null) {
+            this.type_id = classroom.getType().getId();
+            this.type = classroom.getType().getName();
+        } else {
+//            this.type_id = null;
+//            this.type = "null";
+        }
         this.capacity = classroom.getCapacity();
     }
 }

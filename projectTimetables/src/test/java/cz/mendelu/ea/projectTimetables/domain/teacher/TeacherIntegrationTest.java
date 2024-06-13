@@ -36,27 +36,6 @@ public class TeacherIntegrationTest {
         RestAssured.port = port;
     }
 
-//    @Test
-//    public void testGetById() {
-//        when()
-//                .get("/fearhouses/1")
-//                .then()
-//                .statusCode(200)
-//                .body("content.id", is(1))
-//                .body("content.name", is("FearHouse"))
-//                .body("content.ghostIds", containsInAnyOrder("292a485f-a56a-4938-8f1a-bbbbbbbbbbb1", "292a485f-a56a-4938-8f1a-bbbbbbbbbbb2"));
-//    }
-
-//    //
-//    //- GET seznamy
-//    @GetMapping(value = "", produces = "application/json")
-//    @Valid
-//    public ArrayResponse<SubjectResponse> getAllSubjects() {
-//        return ArrayResponse.of(
-//                subjectService.getAllSubjects(),
-//                SubjectResponse::new
-//        );
-//    }
     @Test
     public void testGetAllTeachers(){
         when()
@@ -69,16 +48,6 @@ public class TeacherIntegrationTest {
                 .body("items[3].id", is(4))
                 .body("count", is(4));
     }
-//
-//    @GetMapping(value = "/{id}", produces = "application/json")
-//    @Valid
-//    public ObjectResponse<SubjectResponse> getSubjectById(@PathVariable Long id){
-//        Subject subject = subjectService.getSubjectById(id).orElseThrow(NotFoundException::new);
-//        return ObjectResponse.of(
-//                subject,
-//                SubjectResponse::new
-//        );
-//    }
 
     @Test
     public void testGetById() {
@@ -106,32 +75,6 @@ public class TeacherIntegrationTest {
         .then()
                 .statusCode(400);
     }
-
-//
-//    @PostMapping(value = "", produces = "application/json")
-//    @ResponseStatus(HttpStatus.CREATED)
-//    @Valid
-//    public ObjectResponse<SubjectResponse> createSubject(@RequestBody @Valid SubjectRequest subjectRequest){
-//        Subject subject = new Subject();
-//        subjectRequest.toSubject(subject, subjectService);
-//        return ObjectResponse.of(
-//                subject,
-//                SubjectResponse::new
-//        );
-//    }
-
-    //@Test
-    //    public void testCreateAccount_BadRequest() {
-    //        var newStudent = new AccountRequest(null, "New account");
-    //
-    //        given()
-    //                .contentType(ContentType.JSON)
-    //                .body(newStudent)
-    //        .when()
-    //                .post("/accounts")
-    //        .then()
-    //                .statusCode(400);
-    //    }
 
     @Test
     public void testCreateTeacher() {

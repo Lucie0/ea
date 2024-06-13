@@ -34,7 +34,6 @@ public class Classroom {
     private String specification;
 
     // poslucharna velka
-    @NotNull
     @ManyToOne
     private Type type;
 
