@@ -24,4 +24,8 @@ public class Purpose {
     @NotNull
     private String name;
 
+    public Purpose(String name){
+        this.name = name;
+    }
+
 }

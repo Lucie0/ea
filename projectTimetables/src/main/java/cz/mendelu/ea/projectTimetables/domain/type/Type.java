@@ -25,4 +25,8 @@ public class Type {
     @NotNull
     private String name;
 
+    public Type(String name){
+        this.name = name;
+    }
+
 }

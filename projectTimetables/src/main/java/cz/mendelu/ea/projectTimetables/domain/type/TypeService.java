@@ -1,13 +1,10 @@
 package cz.mendelu.ea.projectTimetables.domain.type;
 
-import cz.mendelu.ea.projectTimetables.domain.teacher.Teacher;
-import cz.mendelu.ea.projectTimetables.domain.teacher.TeacherRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class TypeService {
@@ -35,4 +32,9 @@ public class TypeService {
 
         return list;
     }
+
+    public void createType(Type type){
+        repository.save(type);
+    }
+
 }

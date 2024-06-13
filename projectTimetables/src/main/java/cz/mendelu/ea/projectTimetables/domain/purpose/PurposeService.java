@@ -32,4 +32,8 @@ public class PurposeService {
 
         return list;
     }
+
+    public void createPurpose(Purpose purpose) {
+        repository.save(purpose);
+    }
 }
