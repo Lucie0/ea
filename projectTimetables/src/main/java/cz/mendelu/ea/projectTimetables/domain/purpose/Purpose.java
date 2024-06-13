@@ -1,14 +1,14 @@
 package cz.mendelu.ea.projectTimetables.domain.purpose;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import cz.mendelu.ea.projectTimetables.domain.classroom.Classroom;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 @Entity
 @Data
@@ -23,6 +23,9 @@ public class Purpose {
 
     @NotNull
     private String name;
+
+    @OneToMany(mappedBy = "purpose")
+    private List<Classroom> classroomList;
 
     public Purpose(String name){
         this.name = name;

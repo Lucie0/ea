@@ -68,9 +68,6 @@ public class Seeder {
         Teacher t4 = new Teacher("ddd", "DDd");
         teacherService.createTeacher(t4);
 
-        Classroom c1 = new Classroom("Q01", "poslucharna", "velka poslucharna", 400);
-        classroomService.createClassroom(c1);
-
         Type type1 = new Type("Posluchárna velká");
         typeService.createType(type1);
         Type type2 = new Type("Učebna počítačová");
@@ -96,6 +93,11 @@ public class Seeder {
         purposeService.createPurpose(p5);
         Purpose p6 = new Purpose("134 - Knihovna");
         purposeService.createPurpose(p6);
+
+        Classroom c1 = new Classroom("Q01", type1, p1, 400);
+        classroomService.createClassroom(c1);
+
+
 
         log.info("--- Default data seeded ---");
     }

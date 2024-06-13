@@ -1,5 +1,7 @@
 package cz.mendelu.ea.projectTimetables.domain.classroom;
 
+import cz.mendelu.ea.projectTimetables.domain.purpose.Purpose;
+import cz.mendelu.ea.projectTimetables.domain.type.Type;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -12,11 +14,11 @@ public class ClassroomRequest {
 
     // poslucharna velka
     @NotNull
-    private String type;
+    private Type type;
 
     // poslucharna
     @NotNull
-    private String purpose;
+    private Purpose purpose;
 
     // 400
     @NotNull

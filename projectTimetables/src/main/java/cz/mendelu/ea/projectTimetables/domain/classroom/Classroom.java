@@ -1,10 +1,9 @@
 package cz.mendelu.ea.projectTimetables.domain.classroom;
 
-import jakarta.persistence.Entity;
+import cz.mendelu.ea.projectTimetables.domain.purpose.Purpose;
+import cz.mendelu.ea.projectTimetables.domain.type.Type;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -36,11 +35,13 @@ public class Classroom {
 
     // poslucharna velka
     @NotNull
-    private String type;
+    @ManyToOne
+    private Type type;
 
     // poslucharna
     @NotNull
-    private String purpose;
+    @ManyToOne
+    private Purpose purpose;
 
     // 400
     @NotNull
@@ -55,7 +56,7 @@ public class Classroom {
 //        this.name = name;
 //    }
 
-    public Classroom(String specification, String type, String purpose, int capacity){
+    public Classroom(String specification, Type type, Purpose purpose, int capacity){
         this.specification = specification;
         this.type = type;
         this.purpose = purpose;

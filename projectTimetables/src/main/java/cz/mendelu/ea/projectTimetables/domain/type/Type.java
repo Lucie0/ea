@@ -1,15 +1,15 @@
 package cz.mendelu.ea.projectTimetables.domain.type;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import cz.mendelu.ea.projectTimetables.domain.classroom.Classroom;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.Length;
+
+import java.util.List;
 
 @Entity
 @Data
@@ -24,6 +24,9 @@ public class Type {
 
     @NotNull
     private String name;
+
+    @OneToMany(mappedBy = "type")
+    private List<Classroom> classroomList;
 
     public Type(String name){
         this.name = name;

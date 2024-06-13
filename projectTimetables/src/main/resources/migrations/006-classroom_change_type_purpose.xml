@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="1" author="LP">
+        <dropColumn tableName="classroom">
+            <column name="type"/>
+        </dropColumn>
+        <addColumn tableName="classroom">
+            <column name="type_id" type="bigint"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="2" author="LP">
+        <dropColumn tableName="classroom">
+            <column name="purpose"/>
+        </dropColumn>
+        <addColumn tableName="classroom">
+            <column name="purpose_id" type="bigint"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="3" author="LP">
+        <addForeignKeyConstraint baseTableName="classroom"
+                                 baseColumnNames="type_id"
+                                 constraintName="fk_classroom_type"
+                                 referencedTableName="type"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="classroom"
+                                 baseColumnNames="purpose_id"
+                                 constraintName="fk_classroom_purpose"
+                                 referencedTableName="purpose"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+</databaseChangeLog>

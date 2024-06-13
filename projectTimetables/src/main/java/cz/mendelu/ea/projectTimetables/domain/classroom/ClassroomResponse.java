@@ -1,5 +1,7 @@
 package cz.mendelu.ea.projectTimetables.domain.classroom;
 
+import cz.mendelu.ea.projectTimetables.domain.purpose.Purpose;
+import cz.mendelu.ea.projectTimetables.domain.type.Type;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -21,11 +23,11 @@ public class ClassroomResponse {
 
     // poslucharna velka
     @NotNull
-    private String type;
+    private Type type;
 
     // poslucharna
     @NotNull
-    private String purpose;
+    private Purpose purpose;
 
     // 400
     @NotNull
