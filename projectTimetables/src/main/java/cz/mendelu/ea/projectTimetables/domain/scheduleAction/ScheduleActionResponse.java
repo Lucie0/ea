@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -34,6 +35,8 @@ public class ScheduleActionResponse {
     private LocalTime timeFrom;
     private LocalTime timeTo;
 
+    private DayOfWeek dayOfWeek;
+
     public ScheduleActionResponse(ScheduleAction scheduleAction){
         this.id = scheduleAction.getId();
         this.teacher_id = scheduleAction.getTeacher().getId();
@@ -41,6 +44,7 @@ public class ScheduleActionResponse {
         this.subject_id = scheduleAction.getSubject().getId();
         this.timeFrom = scheduleAction.getTimeFrom();
         this.timeTo = scheduleAction.getTimeTo();
+        this.dayOfWeek = scheduleAction.getDayId();
     }
 
 

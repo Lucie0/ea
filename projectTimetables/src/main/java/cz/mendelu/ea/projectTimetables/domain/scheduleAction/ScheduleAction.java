@@ -10,6 +10,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -49,12 +50,16 @@ public class ScheduleAction {
 //    @JsonFormat(pattern = "hh:mm:ss")
     private LocalTime timeTo;
 
-    public ScheduleAction(Teacher teacher, Subject subject, Classroom classroom, LocalTime timeFrom, LocalTime timeTo){
+    private DayOfWeek dayId;
+
+    public ScheduleAction(Teacher teacher, Subject subject, Classroom classroom, LocalTime timeFrom, LocalTime timeTo,
+                          int numberOfDayOfWeek){
         this.teacher = teacher;
         this.subject = subject;
         this.classroom = classroom;
         this.timeFrom = timeFrom;
         this.timeTo = timeTo;
+        this.dayId = DayOfWeek.of(numberOfDayOfWeek);
     }
 
 }

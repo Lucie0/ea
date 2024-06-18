@@ -189,7 +189,7 @@ public class Seeder {
                 c46, c47, c48, c49, c50, c51, c52, c53, c54, c55, c56, c57, c58, c59, c60, c61, c62,
                 c63, c64, c65, c66, c67, c68, c69, c70, c71, c72, c73, c74, c75, c76, c77, c78));
 
-        ScheduleAction sa1 = new ScheduleAction(t1, s1, c1, LocalTime.of(8,0),LocalTime.of(8,45));
+        ScheduleAction sa1 = new ScheduleAction(t1, s1, c1, LocalTime.of(8,0),LocalTime.of(8,45),1);
         scheduleActionService.createScheduleAction(sa1);
 
         log.info("--- Default data seeded ---");

@@ -13,5 +13,6 @@ Content-Type: application/json
   "subject_id": 1,
   "classroom_id": 2,
   "timeFrom": "09:00:00",
-  "timeTo": "10:45:00"
+  "timeTo": "10:45:00",
+  "numberOfDayOfWeek": 5
 }

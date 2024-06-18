@@ -10,6 +10,7 @@ import jakarta.persistence.Id;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.DayOfWeek;
 import java.time.LocalTime;
 
 // rozvrhova akce
@@ -36,6 +37,8 @@ public class ScheduleActionRequest {
 //    @JsonFormat(pattern = "HH:mm:ss")
     private LocalTime timeTo;
 
+    private int numberOfDayOfWeek;
+
     public void toScheduleAction(ScheduleAction scheduleAction, ClassroomService classroomService,
                                  SubjectService subjectService, TeacherService teacherService){
         scheduleAction.setSubject(subjectService.getSubjectById(this.subject_id).orElse(null));
@@ -47,6 +50,7 @@ public class ScheduleActionRequest {
 
         scheduleAction.setTimeFrom(this.getTimeFrom());
         scheduleAction.setTimeTo(this.getTimeTo());
+        scheduleAction.setDayId(DayOfWeek.of(this.numberOfDayOfWeek));
     }
 
 
