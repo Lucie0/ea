@@ -104,3 +104,10 @@ INSERT INTO public.teacher (id, first_name, last_name) VALUES (3, 'Bbbbb', 'BBb'
 INSERT INTO public.teacher (id, first_name, last_name) VALUES (4, 'Ccc', 'CcC');
 SELECT setval('teacher_id_seq', (SELECT MAX(id) FROM teacher));
 
+INSERT INTO public.schedule_action (id, teacher_id, subject_id, classroom_id, time_from, time_to, day_id) VALUES (1, 1, 1, 1, timestamp '2013-01-01 08:00:00', timestamp '2013-01-01 08:45:00', 1);
+INSERT INTO public.schedule_action (id, teacher_id, subject_id, classroom_id, time_from, time_to, day_id) VALUES (2, 1, 1, 2, '09:00:00', '09:45:00', 1);
+INSERT INTO public.schedule_action (id, teacher_id, subject_id, classroom_id, time_from, time_to, day_id) VALUES (3, 1, 1, 2, '10:00:00', '10:45:00', 1);
+INSERT INTO public.schedule_action (id, teacher_id, subject_id, classroom_id, time_from, time_to, day_id) VALUES (4, 1, 1, 1, '09:00:00', '10:45:00', 2);
+INSERT INTO public.schedule_action (id, teacher_id, subject_id, classroom_id, time_from, time_to, day_id) VALUES (5, 2, 1, 2, '17:00:00', '17:45:00', 2);
+SELECT setval('schedule_action_id_seq', (SELECT MAX(id) FROM schedule_action));
+

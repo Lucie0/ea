@@ -7,6 +7,10 @@ import cz.mendelu.ea.projectTimetables.domain.teacher.TeacherService;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -22,21 +26,28 @@ import java.time.LocalTime;
 
 
 @Data
+@AllArgsConstructor
 @NoArgsConstructor
 public class ScheduleActionRequest {
 
+    @NotNull
     private Long teacher_id;
 
+    @NotNull
     private Long subject_id;
 
+    @NotNull
     private Long classroom_id;
 
-//    @JsonFormat(pattern = "HH:mm:ss")
+    @NotNull
     private LocalTime timeFrom;
 
-//    @JsonFormat(pattern = "HH:mm:ss")
+    @NotNull
     private LocalTime timeTo;
 
+    @NotNull
+    @Min(1)
+    @Max(7)
     private int numberOfDayOfWeek;
 
     public void toScheduleAction(ScheduleAction scheduleAction, ClassroomService classroomService,
@@ -52,6 +63,4 @@ public class ScheduleActionRequest {
         scheduleAction.setTimeTo(this.getTimeTo());
         scheduleAction.setDayId(numberOfDayOfWeek);
     }
-
-
 }

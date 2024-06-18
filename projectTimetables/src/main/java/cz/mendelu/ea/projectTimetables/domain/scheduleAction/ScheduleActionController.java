@@ -48,6 +48,7 @@ public class ScheduleActionController {
     }
 
     // endpoints
+    // tested
     @GetMapping(value = {"","/"}, produces = "application/json")
     @Valid
     public ArrayResponse<ScheduleActionResponse> getAllScheduleActions() {
@@ -57,6 +58,7 @@ public class ScheduleActionController {
         );
     }
 
+    //tested
     @GetMapping(value = "{id}", produces = "application/json")
     @Valid
     public ObjectResponse<ScheduleActionResponse> getById(@PathVariable Long id) {
@@ -66,6 +68,9 @@ public class ScheduleActionController {
         );
     }
 
+    // todo DELETE scheduleAction
+
+    //tested
     @PostMapping(value = {"", "/"}, produces = "application/json")
     @Valid
     @ResponseStatus(HttpStatus.CREATED)
@@ -73,9 +78,7 @@ public class ScheduleActionController {
         ScheduleAction scheduleAction = new ScheduleAction();
         scheduleActionRequest.toScheduleAction(scheduleAction, classroomService, subjectService, teacherService);
 
-//        System.out.println(scheduleAction);
         ScheduleAction sa = scheduleActionService.createScheduleAction(scheduleAction);
-//        System.out.println(sa);
 
         return ObjectResponse.of(
                 sa,
@@ -83,6 +86,7 @@ public class ScheduleActionController {
 
     }
 
+    //tested
     @GetMapping(value = "/byTeacherId/{teacherId}", produces = "application/json")
     @Valid
     public ArrayResponse<ScheduleActionResponse> getByTeacherId(@PathVariable Long teacherId) {
@@ -92,7 +96,8 @@ public class ScheduleActionController {
                 ScheduleActionResponse::new
         );
     }
-    // todo by classroom id
+
+    //tested
     @GetMapping(value = "/byClassroomId/{classroomId}", produces = "application/json")
     @Valid
     public ArrayResponse<ScheduleActionResponse> getByClassroomId(@PathVariable Long classroomId) {
@@ -102,7 +107,8 @@ public class ScheduleActionController {
                 ScheduleActionResponse::new
         );
     }
-    // todo by subject id
+
+    // tested
     @GetMapping(value = "/bySubjectId/{subjectId}", produces = "application/json")
     @Valid
     public ArrayResponse<ScheduleActionResponse> getBySubjectId(@PathVariable Long subjectId) {
@@ -114,6 +120,7 @@ public class ScheduleActionController {
     }
 
     // todo average (as variable) workload of teachers
+    //tested
     @GetMapping(value = "/workload/teacher/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getTeacherWorkload(@PathVariable Long id){
@@ -125,6 +132,7 @@ public class ScheduleActionController {
     }
 
     // todo average worklaod of classroom
+    //tested
     @GetMapping(value = "/workload/classroom/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getClassroomWorkload(@PathVariable Long id){
@@ -136,6 +144,7 @@ public class ScheduleActionController {
     }
 
     // todo average workload of subject
+    //tested
     @GetMapping(value = "/workload/subject/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getSubjectWorkload(@PathVariable Long id){
@@ -146,6 +155,7 @@ public class ScheduleActionController {
         );
     }
 
+    //tested
     @GetMapping(value = "/freetime/classroom/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<FreeTimeResponse> getClassroomFreeTime(
@@ -158,6 +168,7 @@ public class ScheduleActionController {
         );
     }
 
+    //tested
     @GetMapping(value = "/freetime/teacher/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<FreeTimeResponse> getTeacherFreeTime(
