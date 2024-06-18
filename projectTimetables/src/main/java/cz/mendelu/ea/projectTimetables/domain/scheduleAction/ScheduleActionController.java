@@ -114,6 +114,8 @@ public class ScheduleActionController {
     @GetMapping(value = "/workload/classroom/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getClassroomWorkload(@PathVariable Long id){
+        scheduleActionService.getFreeTimeOfClassroom(id);
+
         String workload = scheduleActionService.getWorkloadOfClassroom(id);
         return ObjectResponse.of(
                 workload,

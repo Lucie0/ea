@@ -1,5 +1,7 @@
 package cz.mendelu.ea.projectTimetables.domain.scheduleAction;
 
+import cz.mendelu.ea.projectTimetables.domain.freeTime.FreeTimeResponse;
+import cz.mendelu.ea.projectTimetables.domain.freeTime.TimeFromTo;
 import cz.mendelu.ea.projectTimetables.domain.purpose.Purpose;
 import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeRepository;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
@@ -43,7 +45,7 @@ public class ScheduleActionService {
     }
 
     public List<ScheduleAction> getScheduleActionByTeacherId(Long teacherId){
-        return repository.getScheduleActionByTeacher_Id(teacherId);
+        return repository.getScheduleActionByTeacher_IdOrderByTimeFrom(teacherId);
     }
 
     public String getWorkloadOfTeacher(Long teacherId){
@@ -53,7 +55,7 @@ public class ScheduleActionService {
 //        System.out.println(DurationFormatUtils.formatDuration(1000*1000, "HH:mm:ss", true));
 
         long secondsBetween = 0L;
-        List<ScheduleAction> list = repository.getScheduleActionByTeacher_Id(teacherId);
+        List<ScheduleAction> list = repository.getScheduleActionByTeacher_IdOrderByTimeFrom(teacherId);
 //        list.forEach(l -> System.out.println(l.getTimeFrom() + "," + l.getTimeTo()));
 
 //        LocalTime workload = LocalTime.of(0,0);
@@ -88,7 +90,7 @@ public class ScheduleActionService {
 
     public String getWorkloadOfClassroom(Long classroomId){
         long secondsBetween = 0L;
-        List<ScheduleAction> list = repository.getScheduleActionByClassroom_Id(classroomId);
+        List<ScheduleAction> list = repository.getScheduleActionByClassroom_IdOrderByTimeFrom(classroomId);
 
         for (ScheduleAction l : list) {
             secondsBetween = secondsBetween + ChronoUnit.SECONDS.between(l.getTimeFrom(), l.getTimeTo());
@@ -99,7 +101,7 @@ public class ScheduleActionService {
 
     public String getWorkloadOfSubject(Long subjectId){
         long secondsBetween = 0L;
-        List<ScheduleAction> list = repository.getScheduleActionBySubject_Id(subjectId);
+        List<ScheduleAction> list = repository.getScheduleActionBySubject_IdOrderByTimeFrom(subjectId);
 
         for (ScheduleAction l : list) {
             secondsBetween = secondsBetween + ChronoUnit.SECONDS.between(l.getTimeFrom(), l.getTimeTo());
@@ -108,5 +110,31 @@ public class ScheduleActionService {
         return DurationFormatUtils.formatDuration(secondsBetween * 1000, "HH:mm:ss", true);
     }
 
+    public List<TimeFromTo> getFreeTimeOfClassroom(Long classroomId){
+        List<ScheduleAction> list = repository.getScheduleActionByClassroom_IdOrderByTimeFrom(classroomId);
+        LocalTime start = LocalTime.of(7,0);
+        LocalTime end = LocalTime.of(19,0);
+        List<TimeFromTo> listTimeFromTo = new ArrayList<>();
+
+        for (int i = 0; i < list.size(); i++){
+            if (i == 0){
+                listTimeFromTo.add(new TimeFromTo(start, list.get(0).getTimeFrom()));
+            } else {
+                listTimeFromTo.add(new TimeFromTo(list.get(i-1).getTimeTo(), list.get(i).getTimeFrom()));
+            }
+        }
+        listTimeFromTo.add(new TimeFromTo(list.get(list.size()-1).getTimeTo(),end));
+
+
+//        System.out.println(new FreeTimeResponse(
+//                List.of(new TimeFromTo(start,LocalTime.of(8,0)),
+//                        new TimeFromTo(LocalTime.of(8,45), LocalTime.of(9,0)),
+//                        new TimeFromTo(LocalTime.of(10,45), end)
+//                )));
+        //
+        System.out.println(listTimeFromTo);
+
+        return listTimeFromTo;
+    }
 
 }
