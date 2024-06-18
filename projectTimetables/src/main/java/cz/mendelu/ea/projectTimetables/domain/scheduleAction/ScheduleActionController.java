@@ -18,6 +18,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Duration;
 import java.time.LocalTime;
 
 @RestController
@@ -103,7 +104,27 @@ public class ScheduleActionController {
     @GetMapping(value = "/workload/teacher/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getTeacherWorkload(@PathVariable Long id){
-        LocalTime workload = scheduleActionService.getWorkloadOfTeacher(id);
+        String workload = scheduleActionService.getWorkloadOfTeacher(id);
+        return ObjectResponse.of(
+                workload,
+                WorkloadResponse::new
+        );
+    }
+
+    @GetMapping(value = "/workload/classroom/{id}", produces = "application/json")
+    @Valid
+    public ObjectResponse<WorkloadResponse> getClassroomWorkload(@PathVariable Long id){
+        String workload = scheduleActionService.getWorkloadOfClassroom(id);
+        return ObjectResponse.of(
+                workload,
+                WorkloadResponse::new
+        );
+    }
+
+    @GetMapping(value = "/workload/subject/{id}", produces = "application/json")
+    @Valid
+    public ObjectResponse<WorkloadResponse> getSubjectWorkload(@PathVariable Long id){
+        String workload = scheduleActionService.getWorkloadOfSubject(id);
         return ObjectResponse.of(
                 workload,
                 WorkloadResponse::new

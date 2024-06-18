@@ -46,37 +46,66 @@ public class ScheduleActionService {
         return repository.getScheduleActionByTeacher_Id(teacherId);
     }
 
-    public LocalTime getWorkloadOfTeacher(Long teacherId){
+    public String getWorkloadOfTeacher(Long teacherId){
 //        System.out.println(repository.getWorkloadOfTeacher(teacherId));
 //        ScheduleAction s = repository.getScheduleActionById(1L);
-//        return LocalTime.of(0,0);
-//        long seconds;
+//        Duration d = Duration.ofSeconds(1000);
+//        System.out.println(DurationFormatUtils.formatDuration(1000*1000, "HH:mm:ss", true));
 
+        long secondsBetween = 0L;
         List<ScheduleAction> list = repository.getScheduleActionByTeacher_Id(teacherId);
 //        list.forEach(l -> System.out.println(l.getTimeFrom() + "," + l.getTimeTo()));
 
 //        LocalTime workload = LocalTime.of(0,0);
-        List<LocalTime> d = new ArrayList<>();
+//        List<LocalTime> d = new ArrayList<>();
 
-        list.forEach(l-> {
-            d.add(l.getTimeTo().minusMinutes(l.getTimeFrom().getMinute()).minusHours(l.getTimeFrom().getHour()));
-        });
+        for (ScheduleAction l : list) {
+            secondsBetween = secondsBetween + ChronoUnit.SECONDS.between(l.getTimeFrom(), l.getTimeTo());
+
+//            d.add(l.getTimeTo().minusMinutes(l.getTimeFrom().getMinute()).minusHours(l.getTimeFrom().getHour()));
+        }
+
+//        long hours = secondsBetween / 60;
 
 
-        Duration workload = Duration.ZERO;
+
+//        Duration workload = Duration.ZERO;
 //        System.out.println(d);
 //        System.out.println(workload);
-
-        for (LocalTime localTime : d) {
-            workload = workload.plusHours(localTime.getHour());
-            workload = workload.plusMinutes(localTime.getMinute());
-        }
+//
+//        for (LocalTime localTime : d) {
+//            workload = workload.plusHours(localTime.getHour());
+//            workload = workload.plusMinutes(localTime.getMinute());
+//        }
 
 //        System.out.println(sum);
 //        System.out.println(sum.toHours() + ":" + sum.toMinutesPart() + ":" + sum.toSecondsPart());
-        return LocalTime.of((int) workload.toHours(), workload.toMinutesPart(), workload.toSecondsPart());
+//        return LocalTime.of((int) workload.toHours(), workload.toMinutesPart(), workload.toSecondsPart());
+        return DurationFormatUtils.formatDuration(secondsBetween * 1000, "HH:mm:ss", true);
 
 //        return workload;
+    }
+
+    public String getWorkloadOfClassroom(Long classroomId){
+        long secondsBetween = 0L;
+        List<ScheduleAction> list = repository.getScheduleActionByClassroom_Id(classroomId);
+
+        for (ScheduleAction l : list) {
+            secondsBetween = secondsBetween + ChronoUnit.SECONDS.between(l.getTimeFrom(), l.getTimeTo());
+        }
+
+        return DurationFormatUtils.formatDuration(secondsBetween * 1000, "HH:mm:ss", true);
+    }
+
+    public String getWorkloadOfSubject(Long subjectId){
+        long secondsBetween = 0L;
+        List<ScheduleAction> list = repository.getScheduleActionBySubject_Id(subjectId);
+
+        for (ScheduleAction l : list) {
+            secondsBetween = secondsBetween + ChronoUnit.SECONDS.between(l.getTimeFrom(), l.getTimeTo());
+        }
+
+        return DurationFormatUtils.formatDuration(secondsBetween * 1000, "HH:mm:ss", true);
     }
 
 

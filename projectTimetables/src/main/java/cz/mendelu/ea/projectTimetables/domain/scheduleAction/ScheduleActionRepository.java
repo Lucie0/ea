@@ -10,6 +10,8 @@ import java.util.List;
 
 public interface ScheduleActionRepository extends CrudRepository<ScheduleAction, Long> {
     public List<ScheduleAction> getScheduleActionByTeacher_Id(Long teacherId);
+    public List<ScheduleAction> getScheduleActionByClassroom_Id(Long classroomId);
+    public List<ScheduleAction> getScheduleActionBySubject_Id(Long subjectId);
 
 //    @Query("""
 //            select sum(sub.t) from

@@ -1,15 +1,22 @@
 package cz.mendelu.ea.projectTimetables.domain.workload;
 
 import lombok.Data;
+import org.apache.commons.lang3.time.DurationFormatUtils;
 
+import java.time.Duration;
 import java.time.LocalTime;
 
 @Data
 public class WorkloadResponse {
 
-    private LocalTime workload;
+//    private Duration workload;
+    private String workload;
 
-    public WorkloadResponse(LocalTime workload){
+    public WorkloadResponse(String workload){
         this.workload = workload;
     }
+
+//    public String toString(){
+//        return DurationFormatUtils.formatDuration(workload.toMillis(), "HH:mm:ss", true);
+//    }
 }
