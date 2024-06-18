@@ -1,11 +1,14 @@
 package cz.mendelu.ea.projectTimetables.domain.scheduleAction;
 
+import cz.mendelu.ea.projectTimetables.domain.classroom.Classroom;
+import cz.mendelu.ea.projectTimetables.domain.classroom.ClassroomResponse;
 import cz.mendelu.ea.projectTimetables.domain.classroom.ClassroomService;
 import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeResponse;
 import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeService;
 import cz.mendelu.ea.projectTimetables.domain.subject.SubjectResponse;
 import cz.mendelu.ea.projectTimetables.domain.subject.SubjectService;
 import cz.mendelu.ea.projectTimetables.domain.teacher.TeacherService;
+import cz.mendelu.ea.projectTimetables.domain.workload.WorkloadResponse;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
@@ -14,6 +17,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalTime;
 
 @RestController
 @RequestMapping("scheduleActions")
@@ -63,9 +68,9 @@ public class ScheduleActionController {
         ScheduleAction scheduleAction = new ScheduleAction();
         scheduleActionRequest.toScheduleAction(scheduleAction, classroomService, subjectService, teacherService);
 
-        System.out.println(scheduleAction);
+//        System.out.println(scheduleAction);
         ScheduleAction sa = scheduleActionService.createScheduleAction(scheduleAction);
-        System.out.println(sa);
+//        System.out.println(sa);
 
         return ObjectResponse.of(
                 sa,
@@ -73,15 +78,35 @@ public class ScheduleActionController {
 
     }
 
-    // @PostMapping(value = "", produces = "application/json")
-    //    @ResponseStatus(HttpStatus.CREATED)
-    //    @Valid
-    //    public ObjectResponse<UserResponse> createUser(@RequestBody @Valid UserRequest userRequest) {
-    //        User user = new User();
-    //        userRequest.toUser(user, accountService);
-    //
-    //        userService.createUser(user);
-    //
-    //        return ObjectResponse.of(user, UserResponse::new);
-    //    }
+    @GetMapping(value = "/byTeacherId/{teacherId}", produces = "application/json")
+    @Valid
+    public ArrayResponse<ScheduleActionResponse> getByTeacherId(@PathVariable Long teacherId) {
+
+        return ArrayResponse.of(
+                scheduleActionService.getScheduleActionByTeacherId(teacherId),
+                ScheduleActionResponse::new
+        );
+    }
+
+// todo get workload of classroom
+
+//    @GetMapping(value = "/workload/classroom/{id}", produces = "application/json")
+//    @Valid
+//    public ObjectResponse<ScheduleActionResponse> getClassroomWorkload(@PathVariable Long id){
+//        Classroom classroom = classroomService.getW(id).orElseThrow(NotFoundException::new);
+//        return ObjectResponse.of(
+//                classroom,
+//                ClassroomResponse::new
+//        );
+//    }
+//
+    @GetMapping(value = "/workload/teacher/{id}", produces = "application/json")
+    @Valid
+    public ObjectResponse<WorkloadResponse> getTeacherWorkload(@PathVariable Long id){
+        LocalTime workload = scheduleActionService.getWorkloadOfTeacher(id);
+        return ObjectResponse.of(
+                workload,
+                WorkloadResponse::new
+        );
+    }
 }

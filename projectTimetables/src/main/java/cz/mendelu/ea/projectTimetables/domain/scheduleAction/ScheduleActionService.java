@@ -3,9 +3,13 @@ package cz.mendelu.ea.projectTimetables.domain.scheduleAction;
 import cz.mendelu.ea.projectTimetables.domain.purpose.Purpose;
 import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeRepository;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
+import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
+import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -36,6 +40,43 @@ public class ScheduleActionService {
     public ScheduleAction createScheduleAction(ScheduleAction scheduleAction){
         System.out.println(scheduleAction);
         return repository.save(scheduleAction);
+    }
+
+    public List<ScheduleAction> getScheduleActionByTeacherId(Long teacherId){
+        return repository.getScheduleActionByTeacher_Id(teacherId);
+    }
+
+    public LocalTime getWorkloadOfTeacher(Long teacherId){
+//        System.out.println(repository.getWorkloadOfTeacher(teacherId));
+//        ScheduleAction s = repository.getScheduleActionById(1L);
+//        return LocalTime.of(0,0);
+//        long seconds;
+
+        List<ScheduleAction> list = repository.getScheduleActionByTeacher_Id(teacherId);
+//        list.forEach(l -> System.out.println(l.getTimeFrom() + "," + l.getTimeTo()));
+
+//        LocalTime workload = LocalTime.of(0,0);
+        List<LocalTime> d = new ArrayList<>();
+
+        list.forEach(l-> {
+            d.add(l.getTimeTo().minusMinutes(l.getTimeFrom().getMinute()).minusHours(l.getTimeFrom().getHour()));
+        });
+
+
+        Duration workload = Duration.ZERO;
+//        System.out.println(d);
+//        System.out.println(workload);
+
+        for (LocalTime localTime : d) {
+            workload = workload.plusHours(localTime.getHour());
+            workload = workload.plusMinutes(localTime.getMinute());
+        }
+
+//        System.out.println(sum);
+//        System.out.println(sum.toHours() + ":" + sum.toMinutesPart() + ":" + sum.toSecondsPart());
+        return LocalTime.of((int) workload.toHours(), workload.toMinutesPart(), workload.toSecondsPart());
+
+//        return workload;
     }
 
 
