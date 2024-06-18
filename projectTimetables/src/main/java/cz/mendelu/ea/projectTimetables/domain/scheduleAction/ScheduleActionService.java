@@ -5,10 +5,12 @@ import cz.mendelu.ea.projectTimetables.domain.freeTime.TimeFromTo;
 import cz.mendelu.ea.projectTimetables.domain.purpose.Purpose;
 import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeRepository;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
+import jakarta.annotation.Nullable;
 import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
@@ -23,39 +25,39 @@ public class ScheduleActionService {
 
     // constructor
     @Autowired
-    public ScheduleActionService(ScheduleActionRepository repository){
+    public ScheduleActionService(ScheduleActionRepository repository) {
         this.repository = repository;
     }
 
     // functions
-    public List<ScheduleAction> getAllScheduleActions(){
+    public List<ScheduleAction> getAllScheduleActions() {
         List<ScheduleAction> list = new ArrayList<>();
         repository.findAll().forEach(list::add);
 
         return list;
     }
 
-    public Optional<ScheduleAction> getById(Long id){
+    public Optional<ScheduleAction> getById(Long id) {
         return repository.findById(id);
     }
 
-    public ScheduleAction createScheduleAction(ScheduleAction scheduleAction){
+    public ScheduleAction createScheduleAction(ScheduleAction scheduleAction) {
         System.out.println(scheduleAction);
         return repository.save(scheduleAction);
     }
 
-    public List<ScheduleAction> getScheduleActionByTeacherId(Long teacherId){
-        return repository.getScheduleActionByTeacher_IdOrderByTimeFrom(teacherId);
+    public List<ScheduleAction> getScheduleActionByTeacherId(Long teacherId) {
+        return repository.getByTeacherId(teacherId);
     }
 
-    public String getWorkloadOfTeacher(Long teacherId){
+    public String getWorkloadOfTeacher(Long teacherId) {
 //        System.out.println(repository.getWorkloadOfTeacher(teacherId));
 //        ScheduleAction s = repository.getScheduleActionById(1L);
 //        Duration d = Duration.ofSeconds(1000);
 //        System.out.println(DurationFormatUtils.formatDuration(1000*1000, "HH:mm:ss", true));
 
         long secondsBetween = 0L;
-        List<ScheduleAction> list = repository.getScheduleActionByTeacher_IdOrderByTimeFrom(teacherId);
+        List<ScheduleAction> list = repository.getByTeacherId(teacherId);
 //        list.forEach(l -> System.out.println(l.getTimeFrom() + "," + l.getTimeTo()));
 
 //        LocalTime workload = LocalTime.of(0,0);
@@ -68,7 +70,6 @@ public class ScheduleActionService {
         }
 
 //        long hours = secondsBetween / 60;
-
 
 
 //        Duration workload = Duration.ZERO;
@@ -88,9 +89,9 @@ public class ScheduleActionService {
 //        return workload;
     }
 
-    public String getWorkloadOfClassroom(Long classroomId){
+    public String getWorkloadOfClassroom(Long classroomId) {
         long secondsBetween = 0L;
-        List<ScheduleAction> list = repository.getScheduleActionByClassroom_IdOrderByTimeFrom(classroomId);
+        List<ScheduleAction> list = repository.getByClassroomId(classroomId);
 
         for (ScheduleAction l : list) {
             secondsBetween = secondsBetween + ChronoUnit.SECONDS.between(l.getTimeFrom(), l.getTimeTo());
@@ -99,9 +100,9 @@ public class ScheduleActionService {
         return DurationFormatUtils.formatDuration(secondsBetween * 1000, "HH:mm:ss", true);
     }
 
-    public String getWorkloadOfSubject(Long subjectId){
+    public String getWorkloadOfSubject(Long subjectId) {
         long secondsBetween = 0L;
-        List<ScheduleAction> list = repository.getScheduleActionBySubject_IdOrderByTimeFrom(subjectId);
+        List<ScheduleAction> list = repository.getBySubjectId(subjectId);
 
         for (ScheduleAction l : list) {
             secondsBetween = secondsBetween + ChronoUnit.SECONDS.between(l.getTimeFrom(), l.getTimeTo());
@@ -110,30 +111,70 @@ public class ScheduleActionService {
         return DurationFormatUtils.formatDuration(secondsBetween * 1000, "HH:mm:ss", true);
     }
 
-    public List<TimeFromTo> getFreeTimeOfClassroom(Long classroomId){
-        List<ScheduleAction> list = repository.getScheduleActionByClassroom_IdOrderByTimeFrom(classroomId);
-        LocalTime start = LocalTime.of(7,0);
-        LocalTime end = LocalTime.of(19,0);
+//    public List<TimeFromTo> getFreeTimeOfClassroom(Long classroomId) {
+//        LocalTime start = LocalTime.of(7, 0);
+//        LocalTime end = LocalTime.of(19, 0);
+//        List<TimeFromTo> listTimeFromTo = new ArrayList<>();
+//
+//        for (int day = 1; day <= 7; day++) {
+//            List<ScheduleAction> list = repository.getByClassroomIdAndDayIdOrderByTimeFromAsc(classroomId, day);
+//            for (int i = 0; i < list.size(); i++) {
+//                if (i == 0 && ChronoUnit.SECONDS.between(start, list.get(0).getTimeFrom()) > 0) {
+//                    listTimeFromTo.add(new TimeFromTo(start, list.get(0).getTimeFrom(), DayOfWeek.of(day)));
+//                } else if (ChronoUnit.SECONDS.between(list.get(i - 1).getTimeTo(), list.get(i).getTimeFrom()) > 0) {
+//                    listTimeFromTo.add(new TimeFromTo(list.get(i - 1).getTimeTo(), list.get(i).getTimeFrom(), DayOfWeek.of(day)));
+//                }
+//            }
+//            if (!list.isEmpty() && (ChronoUnit.SECONDS.between(list.get(list.size() - 1).getTimeTo(), end) > 0)) {
+//                listTimeFromTo.add(new TimeFromTo(list.get(list.size() - 1).getTimeTo(), end, DayOfWeek.of(day)));
+//            } else {
+//                listTimeFromTo.add(new TimeFromTo(start, end, DayOfWeek.of(day)));
+//            }
+//        }
+//        return listTimeFromTo;
+//    }
+
+    public List<TimeFromTo> getFreeTimeOfClassroomByDay(Long classroomId, @Nullable Integer dayId) {
         List<TimeFromTo> listTimeFromTo = new ArrayList<>();
 
-        for (int i = 0; i < list.size(); i++){
-            if (i == 0){
-                listTimeFromTo.add(new TimeFromTo(start, list.get(0).getTimeFrom()));
-            } else {
-                listTimeFromTo.add(new TimeFromTo(list.get(i-1).getTimeTo(), list.get(i).getTimeFrom()));
+        if (dayId == null) {
+            for (int day = 1; day <= 7; day++) {
+                getFreeTimeByIdAndDayId(repository.getByClassroomIdAndDayIdOrderByTimeFromAsc(classroomId, day),listTimeFromTo, day);
+            }
+        } else {
+            getFreeTimeByIdAndDayId(repository.getByClassroomIdAndDayIdOrderByTimeFromAsc(classroomId, dayId),listTimeFromTo, dayId);
+        }
+        return listTimeFromTo;
+    }
+
+    private void getFreeTimeByIdAndDayId(List<ScheduleAction> list, List<TimeFromTo> listTimeFromTo, Integer dayId) {
+        LocalTime start = LocalTime.of(7, 0);
+        LocalTime end = LocalTime.of(19, 0);
+
+        for (int i = 0; i < list.size(); i++) {
+            if (i == 0 && ChronoUnit.SECONDS.between(start, list.get(0).getTimeFrom()) > 0) {
+                listTimeFromTo.add(new TimeFromTo(start, list.get(0).getTimeFrom(), DayOfWeek.of(dayId)));
+            } else if (ChronoUnit.SECONDS.between(list.get(i - 1).getTimeTo(), list.get(i).getTimeFrom()) > 0) {
+                listTimeFromTo.add(new TimeFromTo(list.get(i - 1).getTimeTo(), list.get(i).getTimeFrom(), DayOfWeek.of(dayId)));
             }
         }
-        listTimeFromTo.add(new TimeFromTo(list.get(list.size()-1).getTimeTo(),end));
+        if (!list.isEmpty() && (ChronoUnit.SECONDS.between(list.get(list.size() - 1).getTimeTo(), end) > 0)) {
+            listTimeFromTo.add(new TimeFromTo(list.get(list.size() - 1).getTimeTo(), end, DayOfWeek.of(dayId)));
+        } else {
+            listTimeFromTo.add(new TimeFromTo(start, end, DayOfWeek.of(dayId)));
+        }
+    }
 
+    public List<TimeFromTo> getFreeTimeOfTeacherByDay(Long teacherId, @Nullable Integer dayId) {
+        List<TimeFromTo> listTimeFromTo = new ArrayList<>();
 
-//        System.out.println(new FreeTimeResponse(
-//                List.of(new TimeFromTo(start,LocalTime.of(8,0)),
-//                        new TimeFromTo(LocalTime.of(8,45), LocalTime.of(9,0)),
-//                        new TimeFromTo(LocalTime.of(10,45), end)
-//                )));
-        //
-        System.out.println(listTimeFromTo);
-
+        if (dayId == null) {
+            for (int day = 1; day <= 7; day++) {
+                getFreeTimeByIdAndDayId(repository.getByTeacherIdAndDayIdOrderByTimeFromAsc(teacherId, day),listTimeFromTo, day);
+            }
+        } else {
+            getFreeTimeByIdAndDayId(repository.getByTeacherIdAndDayIdOrderByTimeFromAsc(teacherId, dayId),listTimeFromTo, dayId);
+        }
         return listTimeFromTo;
     }
 

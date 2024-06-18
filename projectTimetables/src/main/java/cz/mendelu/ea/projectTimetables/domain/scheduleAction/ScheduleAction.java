@@ -50,7 +50,7 @@ public class ScheduleAction {
 //    @JsonFormat(pattern = "hh:mm:ss")
     private LocalTime timeTo;
 
-    private DayOfWeek dayId;
+    private int dayId;
 
     public ScheduleAction(Teacher teacher, Subject subject, Classroom classroom, LocalTime timeFrom, LocalTime timeTo,
                           int numberOfDayOfWeek){
@@ -59,7 +59,7 @@ public class ScheduleAction {
         this.classroom = classroom;
         this.timeFrom = timeFrom;
         this.timeTo = timeTo;
-        this.dayId = DayOfWeek.of(numberOfDayOfWeek);
+        this.dayId = numberOfDayOfWeek;
     }
 
 }

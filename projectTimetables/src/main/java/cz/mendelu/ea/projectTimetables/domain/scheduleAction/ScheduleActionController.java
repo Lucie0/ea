@@ -3,6 +3,7 @@ package cz.mendelu.ea.projectTimetables.domain.scheduleAction;
 import cz.mendelu.ea.projectTimetables.domain.classroom.Classroom;
 import cz.mendelu.ea.projectTimetables.domain.classroom.ClassroomResponse;
 import cz.mendelu.ea.projectTimetables.domain.classroom.ClassroomService;
+import cz.mendelu.ea.projectTimetables.domain.freeTime.FreeTimeResponse;
 import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeResponse;
 import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeService;
 import cz.mendelu.ea.projectTimetables.domain.subject.SubjectResponse;
@@ -12,14 +13,17 @@ import cz.mendelu.ea.projectTimetables.domain.workload.WorkloadResponse;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
+import jakarta.annotation.Nullable;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalTime;
+import java.util.Arrays;
 
 @RestController
 @RequestMapping("scheduleActions")
@@ -114,8 +118,6 @@ public class ScheduleActionController {
     @GetMapping(value = "/workload/classroom/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getClassroomWorkload(@PathVariable Long id){
-        scheduleActionService.getFreeTimeOfClassroom(id);
-
         String workload = scheduleActionService.getWorkloadOfClassroom(id);
         return ObjectResponse.of(
                 workload,
@@ -130,6 +132,30 @@ public class ScheduleActionController {
         return ObjectResponse.of(
                 workload,
                 WorkloadResponse::new
+        );
+    }
+
+    @GetMapping(value = "/freetime/classroom/{id}", produces = "application/json")
+    @Valid
+    public ObjectResponse<FreeTimeResponse> getClassroomFreeTime(
+            @PathVariable Long id,
+            @RequestParam("numOfDay") @Nullable Integer numOfDay
+    ){
+        return ObjectResponse.of(
+                scheduleActionService.getFreeTimeOfClassroomByDay(id, numOfDay),
+                FreeTimeResponse::new
+        );
+    }
+
+    @GetMapping(value = "/freetime/teacher/{id}", produces = "application/json")
+    @Valid
+    public ObjectResponse<FreeTimeResponse> getTeacherFreeTime(
+            @PathVariable Long id,
+            @RequestParam("numOfDay") @Nullable Integer numOfDay
+    ){
+        return ObjectResponse.of(
+                scheduleActionService.getFreeTimeOfTeacherByDay(id, numOfDay),
+                FreeTimeResponse::new
         );
     }
 }

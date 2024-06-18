@@ -50,7 +50,7 @@ public class ScheduleActionRequest {
 
         scheduleAction.setTimeFrom(this.getTimeFrom());
         scheduleAction.setTimeTo(this.getTimeTo());
-        scheduleAction.setDayId(DayOfWeek.of(this.numberOfDayOfWeek));
+        scheduleAction.setDayId(numberOfDayOfWeek);
     }
 
 

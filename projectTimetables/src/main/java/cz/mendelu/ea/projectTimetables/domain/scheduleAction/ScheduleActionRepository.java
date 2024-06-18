@@ -9,15 +9,11 @@ import java.time.LocalTime;
 import java.util.List;
 
 public interface ScheduleActionRepository extends CrudRepository<ScheduleAction, Long> {
-    public List<ScheduleAction> getScheduleActionByTeacher_IdOrderByTimeFrom(Long teacherId);
-    public List<ScheduleAction> getScheduleActionByClassroom_IdOrderByTimeFrom(Long classroomId);
-    public List<ScheduleAction> getScheduleActionBySubject_IdOrderByTimeFrom(Long subjectId);
+    List<ScheduleAction> getByTeacherId(Long teacherId);
+    List<ScheduleAction> getByClassroomId(Long classroomId);
+    List<ScheduleAction> getByClassroomIdAndDayIdOrderByTimeFromAsc(Long classroomId, int dayId);
+    List<ScheduleAction> getByTeacherIdAndDayIdOrderByTimeFromAsc(Long teacherId, int dayId);
+    List<ScheduleAction> getBySubjectId(Long subjectId);
 
-//    @Query("""
-//            select sum(sub.t) from
-//                   (select (s.timeTo - s.timeFrom) as t from ScheduleAction s
-//                    where s.teacher.id = 1) as sub
-//        """)
-//    public BigDecimal getWorkloadOfTeacher(Long teacherId);
-
+//    List<ScheduleAction> getAllBy
 }

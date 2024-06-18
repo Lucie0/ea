@@ -44,7 +44,7 @@ public class ScheduleActionResponse {
         this.subject_id = scheduleAction.getSubject().getId();
         this.timeFrom = scheduleAction.getTimeFrom();
         this.timeTo = scheduleAction.getTimeTo();
-        this.dayOfWeek = scheduleAction.getDayId();
+        this.dayOfWeek = DayOfWeek.of(scheduleAction.getDayId());
     }
 
 
