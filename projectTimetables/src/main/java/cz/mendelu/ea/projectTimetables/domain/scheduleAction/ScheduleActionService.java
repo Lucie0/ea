@@ -50,6 +50,13 @@ public class ScheduleActionService {
         return repository.getByTeacherId(teacherId);
     }
 
+    public List<ScheduleAction> getScheduleActionByClassroomId(Long classroomId) {
+        return repository.getByClassroomId(classroomId);
+    }
+    public List<ScheduleAction> getScheduleActionBySubjectId(Long subjectId) {
+        return repository.getBySubjectId(subjectId);
+    }
+
     public String getWorkloadOfTeacher(Long teacherId) {
 //        System.out.println(repository.getWorkloadOfTeacher(teacherId));
 //        ScheduleAction s = repository.getScheduleActionById(1L);

@@ -92,19 +92,28 @@ public class ScheduleActionController {
                 ScheduleActionResponse::new
         );
     }
+    // todo by classroom id
+    @GetMapping(value = "/byClassroomId/{classroomId}", produces = "application/json")
+    @Valid
+    public ArrayResponse<ScheduleActionResponse> getByClassroomId(@PathVariable Long classroomId) {
 
-// todo get workload of classroom
+        return ArrayResponse.of(
+                scheduleActionService.getScheduleActionByClassroomId(classroomId),
+                ScheduleActionResponse::new
+        );
+    }
+    // todo by subject id
+    @GetMapping(value = "/bySubjectId/{subjectId}", produces = "application/json")
+    @Valid
+    public ArrayResponse<ScheduleActionResponse> getBySubjectId(@PathVariable Long subjectId) {
 
-//    @GetMapping(value = "/workload/classroom/{id}", produces = "application/json")
-//    @Valid
-//    public ObjectResponse<ScheduleActionResponse> getClassroomWorkload(@PathVariable Long id){
-//        Classroom classroom = classroomService.getW(id).orElseThrow(NotFoundException::new);
-//        return ObjectResponse.of(
-//                classroom,
-//                ClassroomResponse::new
-//        );
-//    }
-//
+        return ArrayResponse.of(
+                scheduleActionService.getScheduleActionBySubjectId(subjectId),
+                ScheduleActionResponse::new
+        );
+    }
+
+    // todo average (as variable) workload of teachers
     @GetMapping(value = "/workload/teacher/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getTeacherWorkload(@PathVariable Long id){
@@ -115,6 +124,7 @@ public class ScheduleActionController {
         );
     }
 
+    // todo average worklaod of classroom
     @GetMapping(value = "/workload/classroom/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getClassroomWorkload(@PathVariable Long id){
@@ -125,6 +135,7 @@ public class ScheduleActionController {
         );
     }
 
+    // todo average workload of subject
     @GetMapping(value = "/workload/subject/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getSubjectWorkload(@PathVariable Long id){
