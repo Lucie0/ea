@@ -2,7 +2,7 @@
 GET http://localhost:8090/subjects
 
 ### GET subject 1
-GET http://localhost:8090/subjects/5
+GET http://localhost:8090/subjects/1
 
 ### POST new Subject -- VALID
 POST http://localhost:8090/subjects
