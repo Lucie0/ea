@@ -38,7 +38,7 @@ public class SubjectController {
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<SubjectResponse> getSubjectById(@PathVariable Long id){
-        Subject subject = subjectService.getSubjectById(id).orElseThrow(NotFoundException::new);
+        Subject subject = subjectService.getSubjectById(id).orElseThrow(() -> new NotFoundException("Subject not found"));
         return ObjectResponse.of(
                 subject,
                 SubjectResponse::new

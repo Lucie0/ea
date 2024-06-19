@@ -97,6 +97,7 @@ public class SubjectIntegrationTest {
                 .get("/subjects/999")
         .then()
                 .statusCode(404);
+        // todo test body message
     }
 
     @Test

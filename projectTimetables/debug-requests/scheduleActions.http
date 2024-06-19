@@ -4,15 +4,66 @@ GET http://localhost:8090/scheduleActions/
 ### GET schedule action 1
 GET http://localhost:8090/scheduleActions/1
 
+### POST new ScheduleAction-- NonVALID
+POST http://localhost:8090/scheduleActions
+Content-Type: application/json
+
+{
+  "teacher_id": 1,
+  "subject_id": 2,
+  "classroom_id": 1,
+  "timeFrom": "08:50:00",
+  "timeTo": "11:45:00",
+  "numberOfDayOfWeek": 1
+}
+### POST new ScheduleAction-- non VALID2
+POST http://localhost:8090/scheduleActions
+Content-Type: application/json
+
+{
+"teacher_id": 1,
+"subject_id": 2,
+"classroom_id": 1,
+"timeFrom": "08:50:00",
+"timeTo": "09:45:00",
+"numberOfDayOfWeek": 1
+}
+
+### POST new ScheduleAction-- non VALID3
+POST http://localhost:8090/scheduleActions
+Content-Type: application/json
+
+{
+"teacher_id": 1,
+"subject_id": 2,
+"classroom_id": 1,
+"timeFrom": "09:10:00",
+"timeTo": "09:45:00",
+"numberOfDayOfWeek": 1
+}
+
 ### POST new ScheduleAction-- VALID
 POST http://localhost:8090/scheduleActions
 Content-Type: application/json
 
 {
-  "teacher_id": 2,
-  "subject_id": 1,
-  "classroom_id": 2,
-  "timeFrom": "09:00:00",
-  "timeTo": "10:45:00",
-  "numberOfDayOfWeek": 5
+"teacher_id": 1,
+"subject_id": 2,
+"classroom_id": 1,
+"timeFrom": "16:00:00",
+"timeTo": "16:45:00",
+"numberOfDayOfWeek": 1
+}
+
+### POST new ScheduleAction-- VALID 2
+POST http://localhost:8090/scheduleActions
+Content-Type: application/json
+
+{
+  "teacher_id": 4,
+  "subject_id": 2,
+  "classroom_id": 3,
+  "timeFrom": "16:45:00",
+  "timeTo": "17:45:00",
+  "numberOfDayOfWeek": 1
 }

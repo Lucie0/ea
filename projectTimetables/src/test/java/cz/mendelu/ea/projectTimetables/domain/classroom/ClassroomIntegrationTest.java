@@ -69,6 +69,7 @@ public class ClassroomIntegrationTest {
                 .get("/classrooms/999")
         .then()
                 .statusCode(404);
+        // todo test body message
     }
 
     @Test

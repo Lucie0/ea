@@ -66,6 +66,8 @@ public class TeacherIntegrationTest {
                 .get("/teachers/999")
         .then()
                 .statusCode(404);
+        // todo
+//                .body("message", is("Teacher not found"));
     }
 
     @Test
@@ -86,7 +88,7 @@ public class TeacherIntegrationTest {
         .when()
                 .post("/teachers")
         .then()
-                .statusCode(201);
+                .statusCode(201 );
 
         when()
                 .get("/teachers/5")

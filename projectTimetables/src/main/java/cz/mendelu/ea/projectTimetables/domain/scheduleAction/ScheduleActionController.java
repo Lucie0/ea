@@ -63,9 +63,24 @@ public class ScheduleActionController {
     @Valid
     public ObjectResponse<ScheduleActionResponse> getById(@PathVariable Long id) {
         return ObjectResponse.of(
-                scheduleActionService.getById(id).orElseThrow(NotFoundException::new),
+                scheduleActionService.getById(id).orElseThrow(() -> new NotFoundException("Schedule action not found")),
                 ScheduleActionResponse::new
         );
+    }
+
+    // todo test
+    @PutMapping(value = "/{id}", produces = "application/json")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @Valid
+    @Transactional
+    public ObjectResponse<ScheduleActionResponse> updateClassroom(@PathVariable Long id, @RequestBody @Valid ScheduleActionRequest scheduleActionRequest) {
+        ScheduleAction scheduleAction = scheduleActionService.getById(id)
+                .orElseThrow(() -> new NotFoundException("ScheduleAction not found"));
+        scheduleActionRequest.toScheduleAction(scheduleAction, classroomService, subjectService, teacherService);
+
+        return ObjectResponse.of(
+                scheduleActionService.updateScheduleAction(id, scheduleAction),
+                ScheduleActionResponse::new);
     }
 
     // todo DELETE scheduleAction

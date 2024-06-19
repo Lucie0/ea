@@ -1,10 +1,14 @@
 package cz.mendelu.ea.projectTimetables.domain.classroom;
 
 import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeService;
+import cz.mendelu.ea.projectTimetables.domain.teacher.Teacher;
+import cz.mendelu.ea.projectTimetables.domain.teacher.TeacherRequest;
+import cz.mendelu.ea.projectTimetables.domain.teacher.TeacherResponse;
 import cz.mendelu.ea.projectTimetables.domain.type.TypeService;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -42,24 +46,25 @@ public class ClassroomController {
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<ClassroomResponse> getClassroomById(@PathVariable Long id){
-        Classroom classroom = classroomService.getClassroomById(id).orElseThrow(NotFoundException::new);
+        Classroom classroom = classroomService.getClassroomById(id).orElseThrow(() -> new NotFoundException("Classroom not found"));
         return ObjectResponse.of(
                 classroom,
                 ClassroomResponse::new
         );
     }
 
-//    @PostMapping(value = "", produces = "application/json")
-//    @ResponseStatus(HttpStatus.CREATED)
-//    @Valid
-//    public ObjectResponse<ClassroomResponse> createClassroom(@RequestBody @Valid ClassroomRequest classroomRequest){
-//        Classroom classroom = new Classroom();
-//        classroomRequest.toClassroom(classroom, typeService, purposeService);
-//        return ObjectResponse.of(
-//                classroom,
-//                ClassroomResponse::new
-//        );
-//    }
+    @PostMapping(value = "", produces = "application/json")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Valid
+    public ObjectResponse<ClassroomResponse> createClassroom(@RequestBody @Valid ClassroomRequest classroomRequest){
+        Classroom classroom = new Classroom();
+        classroomRequest.toClassroom(classroom, typeService, purposeService);
+        return ObjectResponse.of(
+                classroom,
+                ClassroomResponse::new
+        );
+    }
+
 
     // todo DELETE Classroom
     //  potreba smazat takovou ucebnu i ze vsech navazanych rozvrhovych akci

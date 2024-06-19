@@ -36,7 +36,7 @@ public class TeacherController {
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<TeacherResponse> getTeacherById(@PathVariable Long id){
-        Teacher teacher = teacherService.getTeacherById(id).orElseThrow(NotFoundException::new);
+        Teacher teacher = teacherService.getTeacherById(id).orElseThrow(() -> new NotFoundException("Teacher not found"));
         return ObjectResponse.of(
                 teacher,
                 TeacherResponse::new
@@ -49,7 +49,7 @@ public class TeacherController {
     @Valid
     public ObjectResponse<TeacherResponse> createTeacher(@RequestBody @Valid TeacherRequest teacherRequest){
         Teacher teacher = new Teacher();
-        teacherRequest.toTeacher(teacher, teacherService);
+        teacherRequest.toTeacher(teacher);
 
         return ObjectResponse.of(
                 teacherService.createTeacher(teacher),

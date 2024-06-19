@@ -81,6 +81,7 @@ public class ScheduleActionIntegrationTest {
                 .get("/scheduleActions/999")
         .then()
                 .statusCode(404);
+        //todo test body message
     }
 
     @Test

@@ -1,10 +1,13 @@
 package cz.mendelu.ea.projectTimetables.domain.scheduleAction;
 
+import cz.mendelu.ea.projectTimetables.domain.classroom.Classroom;
 import cz.mendelu.ea.projectTimetables.domain.freeTime.FreeTimeResponse;
 import cz.mendelu.ea.projectTimetables.domain.freeTime.TimeFromTo;
 import cz.mendelu.ea.projectTimetables.domain.purpose.Purpose;
 import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeRepository;
+import cz.mendelu.ea.projectTimetables.utils.exceptions.ClassroomNotAvailableException;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
+import cz.mendelu.ea.projectTimetables.utils.exceptions.TeacherNotAvailableException;
 import jakarta.annotation.Nullable;
 import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,8 +45,50 @@ public class ScheduleActionService {
     }
 
     public ScheduleAction createScheduleAction(ScheduleAction scheduleAction) {
-        System.out.println(scheduleAction);
+
+        // ma ucitel volno v danou dobu a dni?
+        List<TimeFromTo> timeFromToListTeacher = getFreeTimeOfTeacherByDay(scheduleAction.getTeacher().getId(), scheduleAction.getDayId());
+        if (!isFreeTimeForScheduleAction(timeFromToListTeacher, scheduleAction)){
+            //throw Exception
+            //todo jakou exception, aby to bylo poznat v response?
+            throw new TeacherNotAvailableException();
+        }
+
+//        System.out.println("Teacher OK");
+
+        // ma ucebna volno v danou dobu a dni?
+        List<TimeFromTo> timeFromToListClassroom = getFreeTimeOfClassroomByDay(scheduleAction.getClassroom().getId(), scheduleAction.getDayId());
+
+        if (!isFreeTimeForScheduleAction(timeFromToListClassroom, scheduleAction)){
+            //throw Exception
+            // todo jakou exception?
+            throw new ClassroomNotAvailableException();
+        }
+
+//        System.out.println("Classroom OK");
+
         return repository.save(scheduleAction);
+    }
+
+    public ScheduleAction updateScheduleAction(Long id, ScheduleAction scheduleAction){
+        scheduleAction.setId(id);
+        return createScheduleAction(scheduleAction);
+    }
+
+    private boolean isFreeTimeForScheduleAction(List<TimeFromTo> list, ScheduleAction scheduleAction){
+        int i = 0;
+        // hledej, dokud nenajdes teoreticky spravny interval
+        while ((i < list.size())
+                && (ChronoUnit.MINUTES.between(list.get(i).getTimeFrom(), scheduleAction.getTimeFrom()) >= 0)
+                && (ChronoUnit.MINUTES.between(list.get(i).getTimeTo(), scheduleAction.getTimeTo()) >= 0)
+        ) {
+            i = i +1;
+        }
+
+        // kontrola, ze oba casy (FROM i TO) jsou UVNITR volneho intervalu
+        return i < list.size()
+                && (ChronoUnit.MINUTES.between(list.get(i).getTimeFrom(), scheduleAction.getTimeFrom()) >= 0)
+                && ChronoUnit.MINUTES.between(list.get(i).getTimeTo(), scheduleAction.getTimeTo()) <= 0;
     }
 
     public List<ScheduleAction> getScheduleActionByTeacherId(Long teacherId) {
@@ -53,6 +98,7 @@ public class ScheduleActionService {
     public List<ScheduleAction> getScheduleActionByClassroomId(Long classroomId) {
         return repository.getByClassroomId(classroomId);
     }
+
     public List<ScheduleAction> getScheduleActionBySubjectId(Long subjectId) {
         return repository.getBySubjectId(subjectId);
     }
@@ -117,29 +163,6 @@ public class ScheduleActionService {
 
         return DurationFormatUtils.formatDuration(secondsBetween * 1000, "HH:mm:ss", true);
     }
-
-//    public List<TimeFromTo> getFreeTimeOfClassroom(Long classroomId) {
-//        LocalTime start = LocalTime.of(7, 0);
-//        LocalTime end = LocalTime.of(19, 0);
-//        List<TimeFromTo> listTimeFromTo = new ArrayList<>();
-//
-//        for (int day = 1; day <= 7; day++) {
-//            List<ScheduleAction> list = repository.getByClassroomIdAndDayIdOrderByTimeFromAsc(classroomId, day);
-//            for (int i = 0; i < list.size(); i++) {
-//                if (i == 0 && ChronoUnit.SECONDS.between(start, list.get(0).getTimeFrom()) > 0) {
-//                    listTimeFromTo.add(new TimeFromTo(start, list.get(0).getTimeFrom(), DayOfWeek.of(day)));
-//                } else if (ChronoUnit.SECONDS.between(list.get(i - 1).getTimeTo(), list.get(i).getTimeFrom()) > 0) {
-//                    listTimeFromTo.add(new TimeFromTo(list.get(i - 1).getTimeTo(), list.get(i).getTimeFrom(), DayOfWeek.of(day)));
-//                }
-//            }
-//            if (!list.isEmpty() && (ChronoUnit.SECONDS.between(list.get(list.size() - 1).getTimeTo(), end) > 0)) {
-//                listTimeFromTo.add(new TimeFromTo(list.get(list.size() - 1).getTimeTo(), end, DayOfWeek.of(day)));
-//            } else {
-//                listTimeFromTo.add(new TimeFromTo(start, end, DayOfWeek.of(day)));
-//            }
-//        }
-//        return listTimeFromTo;
-//    }
 
     public List<TimeFromTo> getFreeTimeOfClassroomByDay(Long classroomId, @Nullable Integer dayId) {
         List<TimeFromTo> listTimeFromTo = new ArrayList<>();
