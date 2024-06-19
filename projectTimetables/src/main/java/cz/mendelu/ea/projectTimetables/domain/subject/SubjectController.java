@@ -3,6 +3,7 @@ package cz.mendelu.ea.projectTimetables.domain.subject;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -56,6 +57,20 @@ public class SubjectController {
                 subjectService.createSubject(subject),
                 SubjectResponse::new
         );
+    }
+
+    @PutMapping(value = "/{id}", produces = "application/json")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @Valid
+    @Transactional
+    public ObjectResponse<SubjectResponse> updateSubject(@PathVariable Long id, @RequestBody @Valid SubjectRequest subjectRequest) {
+        Subject subject = subjectService.getSubjectById(id)
+                .orElseThrow(() -> new NotFoundException("Subject not found"));
+        subjectRequest.toSubject(subject, subjectService);
+
+        return ObjectResponse.of(
+                subjectService.updateSubject(id, subject),
+                SubjectResponse::new);
     }
 
     // todo DELETE Subject

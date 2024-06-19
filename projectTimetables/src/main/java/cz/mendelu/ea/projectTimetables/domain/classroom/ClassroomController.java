@@ -75,6 +75,20 @@ public class ClassroomController {
 //        // Delete the user in this method with the id.
 //    }
 
+    @PutMapping(value = "/{id}", produces = "application/json")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @Valid
+    @Transactional
+    public ObjectResponse<ClassroomResponse> updateClassroom(@PathVariable Long id, @RequestBody @Valid ClassroomRequest classroomRequest) {
+        Classroom classroom = classroomService.getClassroomById(id)
+                .orElseThrow(() -> new NotFoundException("Classroom not found"));
+        classroomRequest.toClassroom(classroom, typeService, purposeService);
+
+        classroomService.updateClassroom(id, classroom);
+
+        return ObjectResponse.of(classroom, ClassroomResponse::new);
+    }
+
     // dle jmena
     // dle typu
     // dle ucelu

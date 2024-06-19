@@ -3,6 +3,7 @@ package cz.mendelu.ea.projectTimetables.domain.teacher;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -55,6 +56,20 @@ public class TeacherController {
                 teacherService.createTeacher(teacher),
                 TeacherResponse::new
         );
+    }
+
+    @PutMapping(value = "/{id}", produces = "application/json")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @Valid
+    @Transactional
+    public ObjectResponse<TeacherResponse> updateTeacher(@PathVariable Long id, @RequestBody @Valid TeacherRequest teacherRequest) {
+        Teacher teacher = teacherService.getTeacherById(id)
+                .orElseThrow(() -> new NotFoundException("Teacher not found"));
+        teacherRequest.toTeacher(teacher);
+
+        return ObjectResponse.of(
+                teacherService.updateTeacher(id, teacher),
+                TeacherResponse::new);
     }
 
     // todo DELETE Teacher

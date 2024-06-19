@@ -39,5 +39,9 @@ public class ClassroomService {
         return repository.saveAll(classrooms);
     }
 
+    public Classroom updateClassroom(Long id, Classroom classroom){
+        classroom.setId(id);
+        return repository.save(classroom);
+    }
 //    public
 }

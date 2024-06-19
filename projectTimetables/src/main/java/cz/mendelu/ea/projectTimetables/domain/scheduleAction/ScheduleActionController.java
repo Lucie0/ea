@@ -1,6 +1,7 @@
 package cz.mendelu.ea.projectTimetables.domain.scheduleAction;
 
 import cz.mendelu.ea.projectTimetables.domain.classroom.Classroom;
+import cz.mendelu.ea.projectTimetables.domain.classroom.ClassroomRequest;
 import cz.mendelu.ea.projectTimetables.domain.classroom.ClassroomResponse;
 import cz.mendelu.ea.projectTimetables.domain.classroom.ClassroomService;
 import cz.mendelu.ea.projectTimetables.domain.freeTime.FreeTimeResponse;
@@ -14,6 +15,7 @@ import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
 import jakarta.annotation.Nullable;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

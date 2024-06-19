@@ -36,5 +36,10 @@ public class TeacherService {
         return repository.save(teacher);
     }
 
+    public Teacher updateTeacher(Long id, Teacher teacher){
+        teacher.setId(id);
+        return repository.save(teacher);
+    }
+
 
 }

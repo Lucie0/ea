@@ -12,3 +12,12 @@ Content-Type: application/json
   "name":"sub5",
   "code":"ebc-sub5"
 }
+
+### PUT update Subject
+PUT http://localhost:8090/subjects/4
+Content-Type: application/json
+
+{
+  "name":"sub4_update",
+  "code":"ebc-sub4"
+}

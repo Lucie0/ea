@@ -34,4 +34,9 @@ public class SubjectService {
     public Subject createSubject(Subject subject){
         return repository.save(subject);
     }
+
+    public Subject updateSubject(Long id, Subject subject) {
+        subject.setId(id);
+        return repository.save(subject);
+    }
 }
