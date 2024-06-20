@@ -1,0 +1,26 @@
+### GET all teachers
+GET http://localhost:8090/teachers
+
+### GET teacher 1
+GET http://localhost:8090/teachers/1
+
+### POST new teacher -- VALID
+POST http://localhost:8090/teachers
+Content-Type: application/json
+
+{
+  "firstName":"fNAme",
+  "lastName":"lName"
+}
+
+### PUT update teacher
+PUT http://localhost:8090/teachers/4
+Content-Type: application/json
+
+{
+  "firstName":"fNAme_update",
+  "lastName":"lName_update"
+}
+
+### DELETE teacher
+DELETE http://localhost:8090/teachers/5

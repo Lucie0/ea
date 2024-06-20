@@ -41,5 +41,9 @@ public class TeacherService {
         return repository.save(teacher);
     }
 
+    public void deleteTeacher(Long id){
+        repository.deleteById(id);
+    }
+
 
 }

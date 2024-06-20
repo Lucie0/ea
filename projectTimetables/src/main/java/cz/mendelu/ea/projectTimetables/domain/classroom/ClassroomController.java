@@ -66,14 +66,13 @@ public class ClassroomController {
     }
 
 
-    // todo DELETE Classroom
-    //  potreba smazat takovou ucebnu i ze vsech navazanych rozvrhovych akci
-//    @DeleteMapping("/{id}")
-//    @ResponseStatus(HttpStatus.NO_CONTENT)
-//    @Valid
-//    public void deleteClassroom(@PathVariable String id) {
-//        // Delete the user in this method with the id.
-//    }
+//    // todo DELETE Classroom
+//    //  todo test
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteClassroom(@PathVariable Long id){
+        classroomService.deleteClassroom(id);
+    }
 
     // todo test
     @PutMapping(value = "/{id}", produces = "application/json")

@@ -9,6 +9,8 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -34,7 +36,7 @@ public class ScheduleAction {
     @ManyToOne
     private Teacher teacher;
 
-    @NotNull
+//    @NotNull
     @ManyToOne
     private Subject subject;
 

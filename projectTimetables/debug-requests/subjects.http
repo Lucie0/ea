@@ -21,3 +21,6 @@ Content-Type: application/json
   "name":"sub4_update",
   "code":"ebc-sub4"
 }
+
+### DELETE subject
+DELETE http://localhost:8090/subjects/9

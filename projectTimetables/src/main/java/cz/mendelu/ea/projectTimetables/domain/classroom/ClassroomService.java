@@ -43,5 +43,7 @@ public class ClassroomService {
         classroom.setId(id);
         return repository.save(classroom);
     }
-//    public
+    public void deleteClassroom(Long id){
+        repository.deleteById(id);
+    }
 }

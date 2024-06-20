@@ -73,36 +73,12 @@ public class TeacherController {
                 TeacherResponse::new);
     }
 
-    // todo DELETE Teacher
-    //  potreba smazat takovy predmet i ze vsech navazanych rozvrhovych akci
-//    @DeleteMapping("/{id}")
-//    @ResponseStatus(HttpStatus.NO_CONTENT)
-//    @Valid
-//    public void deleteTeacher(@PathVariable String id) {
-//        // Delete the user in this method with the id.
-//    }
-
-    //- GET rozvrh vyucujiciho
-    //- GET rozvrh ucebny
-    //- GET rozvrh predmetu
-    //
-    //- GET prumerna vytizenost uceben
-    //- GET prumerny uvazek
-    //- GET spocitani uvazku ucitele
-    //- GET volno v ucebne
-    //- GET volno vyucujiciho
-    //- GET soucet hodin u predmetu
-    //-- aritmeticke operace v jave, ne sql
-    //
-
-    //
-    //- PUT update ucitel
-    //- PUT update ucebna
-    //- PUT update predmet
-    //- PUT update rozvrhova akce
-    //
-    //- DELETE ucitel
-    //- DELETE ucebna
-    //- DELETE predmet
-    //- DELETE rozvrhova akce
+//    // todo DELETE Teacher
+//    //  potreba smazat takovy predmet i ze vsech navazanych rozvrhovych akci
+    //todo test
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteTeacher(@PathVariable Long id) {
+        teacherService.deleteTeacher(id);
+    }
 }

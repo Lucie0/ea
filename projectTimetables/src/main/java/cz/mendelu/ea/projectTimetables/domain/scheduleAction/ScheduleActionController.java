@@ -1,13 +1,7 @@
 package cz.mendelu.ea.projectTimetables.domain.scheduleAction;
 
-import cz.mendelu.ea.projectTimetables.domain.classroom.Classroom;
-import cz.mendelu.ea.projectTimetables.domain.classroom.ClassroomRequest;
-import cz.mendelu.ea.projectTimetables.domain.classroom.ClassroomResponse;
 import cz.mendelu.ea.projectTimetables.domain.classroom.ClassroomService;
 import cz.mendelu.ea.projectTimetables.domain.freeTime.FreeTimeResponse;
-import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeResponse;
-import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeService;
-import cz.mendelu.ea.projectTimetables.domain.subject.SubjectResponse;
 import cz.mendelu.ea.projectTimetables.domain.subject.SubjectService;
 import cz.mendelu.ea.projectTimetables.domain.teacher.TeacherService;
 import cz.mendelu.ea.projectTimetables.domain.workload.WorkloadResponse;
@@ -21,11 +15,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
-import java.time.DayOfWeek;
-import java.time.Duration;
-import java.time.LocalTime;
-import java.util.Arrays;
 
 @RestController
 @RequestMapping("scheduleActions")
@@ -85,7 +74,13 @@ public class ScheduleActionController {
                 ScheduleActionResponse::new);
     }
 
-    // todo DELETE scheduleAction
+    // DELETE scheduleAction
+    // todo test
+    @DeleteMapping(value = "/{id}", produces = "application/json")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteScheduleAction(@PathVariable Long id) {
+        scheduleActionService.deleteScheduleAction(id);
+    }
 
     //tested
     @PostMapping(value = {"", "/"}, produces = "application/json")

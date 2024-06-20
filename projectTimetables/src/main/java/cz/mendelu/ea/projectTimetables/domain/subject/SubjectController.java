@@ -74,13 +74,12 @@ public class SubjectController {
                 SubjectResponse::new);
     }
 
-    // todo DELETE Subject
-    //  potreba smazat takovy predmet i ze vsech navazanych rozvrhovych akci
-//    @DeleteMapping("/{id}")
-//    @ResponseStatus(HttpStatus.NO_CONTENT)
-//    @Valid
-//    public void deleteSubject(@PathVariable String id) {
-//        // Delete the user in this method with the id.
-//    }
+//    //  todo DELETE Subject
+//    //  todo test
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteSubject(@PathVariable Long id) {
+        subjectService.deleteSubject(id);
+    }
 
 }

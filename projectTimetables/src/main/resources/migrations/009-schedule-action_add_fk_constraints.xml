@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="1" author="LP">
+        <addForeignKeyConstraint baseTableName="schedule_action"
+                                 baseColumnNames="teacher_id"
+                                 constraintName="fk_schedule_action_teacher_id"
+                                 referencedTableName="teacher"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="schedule_action"
+                                 baseColumnNames="subject_id"
+                                 constraintName="fk_schedule_action_subject_id"
+                                 referencedTableName="subject"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="schedule_action"
+                                 baseColumnNames="classroom_id"
+                                 constraintName="fk_schedule_action_classroom_id"
+                                 referencedTableName="classroom"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+</databaseChangeLog>

@@ -39,4 +39,8 @@ public class SubjectService {
         subject.setId(id);
         return repository.save(subject);
     }
+
+    public void deleteSubject(Long id){
+        repository.deleteById(id);
+    }
 }

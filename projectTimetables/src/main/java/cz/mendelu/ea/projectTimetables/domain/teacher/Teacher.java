@@ -34,7 +34,7 @@ public class Teacher {
     @Length(min = 2)
     private String lastName;
 
-    @OneToMany(mappedBy = "teacher")
+    @OneToMany(mappedBy = "teacher", cascade = CascadeType.REMOVE)
     @JsonIgnore
     private List<ScheduleAction> scheduleActionList;
 

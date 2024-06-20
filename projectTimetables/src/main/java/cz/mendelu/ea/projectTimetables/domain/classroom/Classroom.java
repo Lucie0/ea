@@ -51,17 +51,9 @@ public class Classroom {
     @Min(0)
     private int capacity;
 
-    @OneToMany(mappedBy = "classroom")
+    @OneToMany(mappedBy = "classroom", cascade = CascadeType.REMOVE)
     @JsonIgnore
     private List<ScheduleAction> scheduleActionList;
-
-//    @OneToMany(mappedBy = "fearHouse")
-//    List<Ghost> ghosts;
-
-//    public FearHouse(Long id, String name){
-//        this.id = id;
-//        this.name = name;
-//    }
 
     public Classroom(String specification, int capacity, Type type, Purpose purpose){
         this.specification = specification;
@@ -69,6 +61,7 @@ public class Classroom {
         this.purpose = purpose;
         this.capacity = capacity;
     }
+
     public String toString(){
         return "Classroom ["+
                 specification +", " +

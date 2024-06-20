@@ -1,20 +1,13 @@
 package cz.mendelu.ea.projectTimetables.domain.scheduleAction;
 
-import cz.mendelu.ea.projectTimetables.domain.classroom.Classroom;
-import cz.mendelu.ea.projectTimetables.domain.freeTime.FreeTimeResponse;
 import cz.mendelu.ea.projectTimetables.domain.freeTime.TimeFromTo;
-import cz.mendelu.ea.projectTimetables.domain.purpose.Purpose;
-import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeRepository;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.ClassroomNotAvailableException;
-import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.TeacherNotAvailableException;
 import jakarta.annotation.Nullable;
 import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.time.DayOfWeek;
-import java.time.Duration;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -75,14 +68,22 @@ public class ScheduleActionService {
         return createScheduleAction(scheduleAction);
     }
 
+    public void deleteScheduleAction(Long id){
+        repository.deleteById(id);
+    }
+
     private boolean isFreeTimeForScheduleAction(List<TimeFromTo> list, ScheduleAction scheduleAction){
         int i = 0;
+        // todo predelat do predicate?
+        // ulozit si podminky do samotneho vyrazu
+        // a pak si to jen volat
+
         // hledej, dokud nenajdes teoreticky spravny interval
         while ((i < list.size())
                 && (ChronoUnit.MINUTES.between(list.get(i).getTimeFrom(), scheduleAction.getTimeFrom()) >= 0)
                 && (ChronoUnit.MINUTES.between(list.get(i).getTimeTo(), scheduleAction.getTimeTo()) >= 0)
         ) {
-            i = i +1;
+            i = i + 1;
         }
 
         // kontrola, ze oba casy (FROM i TO) jsou UVNITR volneho intervalu
