@@ -9,8 +9,10 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 @AllArgsConstructor
 @Getter
 public class TeacherNotAvailableException extends RuntimeException {
-// todo jakou exception, aby se to odrazilo v response??
 
-//    private String message;
+//    private int code;
+    // todo enum na kody?
+
+    private final String message = "Teacher is not available in this time.";
 
 }

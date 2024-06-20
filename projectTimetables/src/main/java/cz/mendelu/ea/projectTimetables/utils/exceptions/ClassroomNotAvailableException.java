@@ -9,8 +9,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 @AllArgsConstructor
 @Getter
 public class ClassroomNotAvailableException extends RuntimeException {
-// todo jakou exception, aby se to odrazilo v response??
 
-//    private String message;
+    private final String message = "Classroom si not available in this time.";
 
 }
