@@ -1,8 +1,11 @@
 package cz.mendelu.ea.projectTimetables.domain.scheduleAction;
 
+import cz.mendelu.ea.projectTimetables.domain.classroom.Classroom;
 import cz.mendelu.ea.projectTimetables.domain.classroom.ClassroomService;
 import cz.mendelu.ea.projectTimetables.domain.freeTime.FreeTimeResponse;
+import cz.mendelu.ea.projectTimetables.domain.subject.Subject;
 import cz.mendelu.ea.projectTimetables.domain.subject.SubjectService;
+import cz.mendelu.ea.projectTimetables.domain.teacher.Teacher;
 import cz.mendelu.ea.projectTimetables.domain.teacher.TeacherService;
 import cz.mendelu.ea.projectTimetables.domain.workload.WorkloadResponse;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
@@ -136,6 +139,8 @@ public class ScheduleActionController {
     @GetMapping(value = "/workload/teacher/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getTeacherWorkload(@PathVariable Long id){
+        Teacher t = teacherService.getTeacherById(id).orElseThrow(() -> new NotFoundException("Teacher not found"));
+
         String workload = scheduleActionService.getWorkloadOfTeacher(id);
         return ObjectResponse.of(
                 workload,
@@ -148,6 +153,8 @@ public class ScheduleActionController {
     @GetMapping(value = "/workload/classroom/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getClassroomWorkload(@PathVariable Long id){
+        Classroom c = classroomService.getClassroomById(id).orElseThrow(() -> new NotFoundException("Classroom not found"));
+
         String workload = scheduleActionService.getWorkloadOfClassroom(id);
         return ObjectResponse.of(
                 workload,
@@ -160,6 +167,8 @@ public class ScheduleActionController {
     @GetMapping(value = "/workload/subject/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getSubjectWorkload(@PathVariable Long id){
+        Subject s = subjectService.getSubjectById(id).orElseThrow(() -> new NotFoundException(("Subject not found")));
+
         String workload = scheduleActionService.getWorkloadOfSubject(id);
         return ObjectResponse.of(
                 workload,

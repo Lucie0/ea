@@ -1,5 +1,6 @@
 package cz.mendelu.ea.projectTimetables.domain.scheduleAction;
 
+import cz.mendelu.ea.projectTimetables.domain.classroom.Classroom;
 import cz.mendelu.ea.projectTimetables.domain.freeTime.TimeFromTo;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.ClassroomNotAvailableException;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.TeacherNotAvailableException;
