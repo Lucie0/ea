@@ -1,6 +1,10 @@
 package cz.mendelu.ea.projectTimetables.domain.purpose;
 
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -9,6 +13,10 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("purposes")
 @Validated
+@Tag(
+        name = "Purposes",
+        description = "List of purposes of classrooms."
+)
 public class PurposeController {
     // services
     private final PurposeService purposeService;
@@ -20,6 +28,13 @@ public class PurposeController {
     }
 
     // endpoints
+    @Operation(
+            summary = "Get all purposes.",
+            description = "Get all purposes of classroom."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of purposes")
+    })
     @GetMapping(value = {"","/"}, produces = "application/json")
     @Valid
     public ArrayResponse<PurposeResponse> getAllTypes() {
@@ -29,6 +44,13 @@ public class PurposeController {
         );
     }
 
+    @Operation(
+            summary = "Get autocomplete of purpose",
+            description = "Get autocomplete of purpose based on string."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of purposes containing search string.")
+    })
     @GetMapping(value = "/autocomplete", produces = "application/json")
     @ResponseBody
     @Valid

@@ -3,6 +3,10 @@ package cz.mendelu.ea.projectTimetables.domain.subject;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +18,10 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("subjects")
 @Validated
+@Tag(
+        name = "Subjects",
+        description = "List of subjects of classrooms."
+)
 public class SubjectController {
 
     // services
@@ -27,6 +35,13 @@ public class SubjectController {
 
     // endpoints
     //- GET seznamy
+    @Operation(
+            summary = "Get list of subjects",
+            description = "Get list of subjects in the system."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of subjects.")
+    })
     @GetMapping(value = {"","/"}, produces = "application/json")
     @Valid
     public ArrayResponse<SubjectResponse> getAllSubjects() {
@@ -36,6 +51,13 @@ public class SubjectController {
         );
     }
 
+    @Operation(
+            summary = "Get subject by ID",
+            description = "Get one subject by ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Subject by ID.")
+    })
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<SubjectResponse> getSubjectById(@PathVariable Long id){
@@ -46,6 +68,13 @@ public class SubjectController {
         );
     }
 
+    @Operation(
+            summary = "Post new subject",
+            description = "Create new subject."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Subject created.")
+    })
     @PostMapping(value = "", produces = "application/json")
     @ResponseStatus(HttpStatus.CREATED)
     @Valid
@@ -60,6 +89,13 @@ public class SubjectController {
     }
 
     //todo test
+    @Operation(
+            summary = "Put subject by ID",
+            description = "Update one subject by ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Subject updated.")
+    })
     @PutMapping(value = "/{id}", produces = "application/json")
     @ResponseStatus(HttpStatus.ACCEPTED)
     @Valid
@@ -76,6 +112,14 @@ public class SubjectController {
 
 //    //  todo DELETE Subject
 //    //  todo test
+
+    @Operation(
+            summary = "Delete subject by ID",
+            description = "Delete one subject by ID and all connected schedule actions."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Subject deleted.")
+    })
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteSubject(@PathVariable Long id) {

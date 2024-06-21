@@ -7,6 +7,10 @@ import cz.mendelu.ea.projectTimetables.domain.teacher.TeacherService;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -16,6 +20,10 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("types")
 @Validated
+@Tag(
+        name = "Types",
+        description = "List of types of classrooms."
+)
 public class TypeController {
     // services
     private final TypeService typeService;
@@ -27,6 +35,13 @@ public class TypeController {
     }
 
     // endpoints
+    @Operation(
+            summary = "Get all types.",
+            description = "Get all types of classroom."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of types")
+    })
     @GetMapping(value = {"","/"}, produces = "application/json")
     @Valid
     public ArrayResponse<TypeResponse> getAllTypes() {
@@ -36,6 +51,13 @@ public class TypeController {
         );
     }
 
+    @Operation(
+            summary = "Get autocomplete of type",
+            description = "Get autocomplete of type based on string."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of type containing search string.")
+    })
     @GetMapping(value = "/autocomplete", produces = "application/json")
     @ResponseBody
     @Valid

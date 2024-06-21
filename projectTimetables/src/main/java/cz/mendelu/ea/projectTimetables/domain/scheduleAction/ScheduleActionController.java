@@ -11,6 +11,10 @@ import cz.mendelu.ea.projectTimetables.domain.workload.WorkloadResponse;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Nullable;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
@@ -22,6 +26,10 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("scheduleActions")
 @Validated
+@Tag(
+        name = "Schedule Actions",
+        description = "List of schedule actions."
+)
 public class ScheduleActionController {
     // services
     private final ScheduleActionService scheduleActionService;
@@ -43,6 +51,13 @@ public class ScheduleActionController {
 
     // endpoints
     // tested
+    @Operation(
+            summary = "Get all schedule actions",
+            description = "Get all schedule actions in the system."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of schedule actions")
+    })
     @GetMapping(value = {"","/"}, produces = "application/json")
     @Valid
     public ArrayResponse<ScheduleActionResponse> getAllScheduleActions() {
@@ -53,6 +68,14 @@ public class ScheduleActionController {
     }
 
     //tested
+    @Operation(
+            summary = "Get schedule action by ID",
+            description = "Get one schedule action by ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Schedule action by ID"),
+            @ApiResponse(responseCode = "404", description = "Schedule action not found"),
+    })
     @GetMapping(value = "{id}", produces = "application/json")
     @Valid
     public ObjectResponse<ScheduleActionResponse> getById(@PathVariable Long id) {
@@ -63,6 +86,18 @@ public class ScheduleActionController {
     }
 
     // todo test
+    @Operation(
+            summary = "Put schedule action",
+            description = "Update schedule action by ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Schedule action updated"),
+            @ApiResponse(responseCode = "404", description = "ScheduleAction not found"),
+            @ApiResponse(responseCode = "400", description = "Attached classroom not found"),
+            @ApiResponse(responseCode = "400", description = "Attached teacher not found"),
+            @ApiResponse(responseCode = "400", description = "Attached subject not found"),
+            @ApiResponse(responseCode = "400", description = "Variable timeFrom must be before timeTo."),
+    })
     @PutMapping(value = "/{id}", produces = "application/json")
     @ResponseStatus(HttpStatus.ACCEPTED)
     @Valid
@@ -79,6 +114,13 @@ public class ScheduleActionController {
 
     // DELETE scheduleAction
     // todo test
+    @Operation(
+            summary = "Delete schedule action by ID",
+            description = "Delete one schedule action by ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Schedule action deleted")
+    })
     @DeleteMapping(value = "/{id}", produces = "application/json")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteScheduleAction(@PathVariable Long id) {
@@ -86,6 +128,17 @@ public class ScheduleActionController {
     }
 
     //tested
+    @Operation(
+            summary = "Post new schedule action",
+            description = "Create new schedule action."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Schedue action created"),
+            @ApiResponse(responseCode = "400", description = "Attached classroom not found"),
+            @ApiResponse(responseCode = "400", description = "Attached teacher not found"),
+            @ApiResponse(responseCode = "400", description = "Attached subject not found"),
+            @ApiResponse(responseCode = "400", description = "Variable timeFrom must be before timeTo.")
+    })
     @PostMapping(value = {"", "/"}, produces = "application/json")
     @Valid
     @ResponseStatus(HttpStatus.CREATED)
@@ -102,6 +155,13 @@ public class ScheduleActionController {
     }
 
     //tested
+    @Operation(
+            summary = "Get schedule actions by teacher ID",
+            description = "Get all schedule actions of the teacher in the system."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of schedule actions of teacher with ID")
+    })
     @GetMapping(value = "/byTeacherId/{teacherId}", produces = "application/json")
     @Valid
     public ArrayResponse<ScheduleActionResponse> getByTeacherId(@PathVariable Long teacherId) {
@@ -113,6 +173,13 @@ public class ScheduleActionController {
     }
 
     //tested
+    @Operation(
+            summary = "Get schedule actions by classroom ID",
+            description = "Get all schedule actions of the classroom in the system."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of schedule actions of classroom with ID")
+    })
     @GetMapping(value = "/byClassroomId/{classroomId}", produces = "application/json")
     @Valid
     public ArrayResponse<ScheduleActionResponse> getByClassroomId(@PathVariable Long classroomId) {
@@ -124,6 +191,13 @@ public class ScheduleActionController {
     }
 
     // tested
+    @Operation(
+            summary = "Get schedule actions by subject ID",
+            description = "Get all schedule actions of the subject in the system."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of schedule actions of subject with ID")
+    })
     @GetMapping(value = "/bySubjectId/{subjectId}", produces = "application/json")
     @Valid
     public ArrayResponse<ScheduleActionResponse> getBySubjectId(@PathVariable Long subjectId) {
@@ -136,6 +210,14 @@ public class ScheduleActionController {
 
     // todo average (as variable) workload of teachers
     //tested
+    @Operation(
+            summary = "Get workload of teacher by teacherID",
+            description = "Get workload of the teacher in the system."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Workload of teacher with ID"),
+            @ApiResponse(responseCode = "404", description = "Teacher not found")
+    })
     @GetMapping(value = "/workload/teacher/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getTeacherWorkload(@PathVariable Long id){
@@ -150,6 +232,14 @@ public class ScheduleActionController {
 
     // todo average worklaod of classroom
     //tested
+    @Operation(
+            summary = "Get workload of classroom by classroomID",
+            description = "Get workload of the classroom in the system."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Workload of classroom with ID"),
+            @ApiResponse(responseCode = "404", description = "Classroom not found")
+    })
     @GetMapping(value = "/workload/classroom/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getClassroomWorkload(@PathVariable Long id){
@@ -164,6 +254,14 @@ public class ScheduleActionController {
 
     // todo average workload of subject
     //tested
+    @Operation(
+            summary = "Get workload of subject by subjectID",
+            description = "Get workload of the subject in the system."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Workload of subject with ID"),
+            @ApiResponse(responseCode = "404", description = "Subject not found")
+    })
     @GetMapping(value = "/workload/subject/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<WorkloadResponse> getSubjectWorkload(@PathVariable Long id){
@@ -177,12 +275,21 @@ public class ScheduleActionController {
     }
 
     //tested
+    @Operation(
+            summary = "Get free time of classroom by classroomID",
+            description = "Get list of free times of the classroom in the system."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of free times of classroom with ID"),
+            @ApiResponse(responseCode = "404", description = "Classroom not found")
+    })
     @GetMapping(value = "/freetime/classroom/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<FreeTimeResponse> getClassroomFreeTime(
             @PathVariable Long id,
             @RequestParam("numOfDay") @Nullable Integer numOfDay
     ){
+        Classroom c = classroomService.getClassroomById(id).orElseThrow(() -> new NotFoundException("Classroom not found"));
         return ObjectResponse.of(
                 scheduleActionService.getFreeTimeOfClassroomByDay(id, numOfDay),
                 FreeTimeResponse::new
@@ -190,12 +297,22 @@ public class ScheduleActionController {
     }
 
     //tested
+    @Operation(
+            summary = "Get free time of teacher by teacherID",
+            description = "Get list of free times of the teacher in the system."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of free times of teacher with ID"),
+            @ApiResponse(responseCode = "404", description = "Teacher not found")
+    })
     @GetMapping(value = "/freetime/teacher/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<FreeTimeResponse> getTeacherFreeTime(
             @PathVariable Long id,
             @RequestParam("numOfDay") @Nullable Integer numOfDay
     ){
+        Teacher t = teacherService.getTeacherById(id).orElseThrow(() -> new NotFoundException("Teacher not found"));
+
         return ObjectResponse.of(
                 scheduleActionService.getFreeTimeOfTeacherByDay(id, numOfDay),
                 FreeTimeResponse::new

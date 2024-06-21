@@ -8,6 +8,10 @@ import cz.mendelu.ea.projectTimetables.domain.type.TypeService;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +22,10 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("classrooms")
 @Validated
+@Tag(
+        name = "Classrooms",
+        description = "List of classroom available for planning schedule actions."
+)
 public class ClassroomController {
     // services
     private final ClassroomService classroomService;
@@ -34,6 +42,13 @@ public class ClassroomController {
 
     // endpoints
     //- GET seznamy
+    @Operation(
+            summary = "Get all classrooms",
+            description = "Get all classrooms in the system."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of classrooms")
+    })
     @GetMapping(value = {"","/"}, produces = "application/json")
     @Valid
     public ArrayResponse<ClassroomResponse> getAllClassrooms() {
@@ -43,6 +58,13 @@ public class ClassroomController {
         );
     }
 
+    @Operation(
+            summary = "Get classroom by ID",
+            description = "Get one classroom by ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Classroom by ID")
+    })
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<ClassroomResponse> getClassroomById(@PathVariable Long id){
@@ -53,6 +75,13 @@ public class ClassroomController {
         );
     }
 
+    @Operation(
+            summary = "Post new classroom",
+            description = "Create new classroom."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Classroom created")
+    })
     @PostMapping(value = "", produces = "application/json")
     @ResponseStatus(HttpStatus.CREATED)
     @Valid
@@ -66,8 +95,16 @@ public class ClassroomController {
     }
 
 
-//    // todo DELETE Classroom
+//    DELETE Classroom
 //    //  todo test
+
+    @Operation(
+            summary = "Delete classroom by ID",
+            description = "Delete one classroom by ID and all connected schedule actions."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Classroom deleted")
+    })
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteClassroom(@PathVariable Long id){
@@ -75,6 +112,14 @@ public class ClassroomController {
     }
 
     // todo test
+    @Operation(
+            summary = "Put a classroom",
+            description = "Update classroom by ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Classroom updated"),
+            @ApiResponse(responseCode = "404", description = "Classroom not found")
+    })
     @PutMapping(value = "/{id}", produces = "application/json")
     @ResponseStatus(HttpStatus.ACCEPTED)
     @Valid

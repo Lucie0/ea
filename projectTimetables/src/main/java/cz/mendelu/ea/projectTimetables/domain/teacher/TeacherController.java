@@ -3,6 +3,10 @@ package cz.mendelu.ea.projectTimetables.domain.teacher;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +17,10 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("teachers")
 @Validated
+@Tag(
+        name = "Teachers",
+        description = "List of teachers of classrooms."
+)
 public class TeacherController {
     // services
     private final TeacherService teacherService;
@@ -25,6 +33,13 @@ public class TeacherController {
 
     // endpoints
     //- GET seznamy
+    @Operation(
+            summary = "Get list of teachers",
+            description = "Get list of teachers in the system."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List of teachers.")
+    })
     @GetMapping(value = "", produces = "application/json")
     @Valid
     public ArrayResponse<TeacherResponse> getAllTeachers() {
@@ -34,6 +49,13 @@ public class TeacherController {
         );
     }
 
+    @Operation(
+            summary = "Get teacher by ID",
+            description = "Get one teacher by ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Teacher by ID.")
+    })
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid
     public ObjectResponse<TeacherResponse> getTeacherById(@PathVariable Long id){
@@ -45,6 +67,13 @@ public class TeacherController {
     }
 
     //- POST novy ucitel
+    @Operation(
+            summary = "Post new teacher",
+            description = "Create new teacher."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Teacher created.")
+    })
     @PostMapping(value = {"","/"}, produces = "application/json")
     @ResponseStatus(HttpStatus.CREATED)
     @Valid
@@ -59,6 +88,13 @@ public class TeacherController {
     }
 
     // todo test
+    @Operation(
+            summary = "Put teacher by ID",
+            description = "Update one teacher by ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Teacher updated.")
+    })
     @PutMapping(value = "/{id}", produces = "application/json")
     @ResponseStatus(HttpStatus.ACCEPTED)
     @Valid
@@ -76,6 +112,13 @@ public class TeacherController {
 //    // todo DELETE Teacher
 //    //  potreba smazat takovy predmet i ze vsech navazanych rozvrhovych akci
     //todo test
+    @Operation(
+            summary = "Delete teacher by ID",
+            description = "Delete one teacher by ID and all connected schedule actions."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Teacher deleted.")
+    })
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteTeacher(@PathVariable Long id) {
