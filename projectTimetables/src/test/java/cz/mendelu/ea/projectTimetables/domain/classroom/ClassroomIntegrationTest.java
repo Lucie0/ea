@@ -134,6 +134,20 @@ public class ClassroomIntegrationTest {
     }
 
     @Test
+    public void testUpdate_BadRequest(){
+        ClassroomRequest c = new ClassroomRequest(null, 1L, 1L, 361);
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(c)
+                .when()
+                .put("/classrooms/1")
+                .then()
+                .statusCode(400);
+
+    }
+
+    @Test
     public void testUpdate_NotFound(){
         ClassroomRequest c = new ClassroomRequest("updated", 1L, 1L, 361);
 

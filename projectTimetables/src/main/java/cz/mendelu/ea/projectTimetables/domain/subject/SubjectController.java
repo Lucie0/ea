@@ -35,6 +35,7 @@ public class SubjectController {
 
     // endpoints
     //- GET seznamy
+    // tested
     @Operation(
             summary = "Get list of subjects",
             description = "Get list of subjects in the system."
@@ -51,12 +52,14 @@ public class SubjectController {
         );
     }
 
+    // tested
     @Operation(
             summary = "Get subject by ID",
             description = "Get one subject by ID."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Subject by ID.")
+            @ApiResponse(responseCode = "200", description = "Subject by ID."),
+            @ApiResponse(responseCode = "404", description = "Subject not found.")
     })
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid
@@ -68,6 +71,7 @@ public class SubjectController {
         );
     }
 
+    // tested
     @Operation(
             summary = "Post new subject",
             description = "Create new subject."
@@ -88,7 +92,7 @@ public class SubjectController {
         );
     }
 
-    //todo test
+    // tested
     @Operation(
             summary = "Put subject by ID",
             description = "Update one subject by ID."
@@ -110,9 +114,8 @@ public class SubjectController {
                 SubjectResponse::new);
     }
 
-//    //  todo DELETE Subject
-//    //  todo test
-
+    // DELETE Subject
+    //tested
     @Operation(
             summary = "Delete subject by ID",
             description = "Delete one subject by ID and all connected schedule actions."
