@@ -1,6 +1,8 @@
 package cz.mendelu.ea.projectTimetables.domain.purpose;
 
+import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
+import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -28,6 +30,7 @@ public class PurposeController {
     }
 
     // endpoints
+    //tested
     @Operation(
             summary = "Get all purposes.",
             description = "Get all purposes of classroom."
@@ -44,6 +47,25 @@ public class PurposeController {
         );
     }
 
+    //tested
+    @Operation(
+            summary = "Get purpose by ID",
+            description = "Get one purpose by ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Purpose by ID")
+    })
+    @GetMapping(value = "/{id}", produces = "application/json")
+    @Valid
+    public ObjectResponse<PurposeResponse> getPurposeById(@PathVariable Long id){
+        Purpose p = purposeService.getById(id).orElseThrow(() -> new NotFoundException("Purpose not found"));
+        return ObjectResponse.of(
+                p,
+                PurposeResponse::new
+        );
+    }
+
+    //tested
     @Operation(
             summary = "Get autocomplete of purpose",
             description = "Get autocomplete of purpose based on string."
