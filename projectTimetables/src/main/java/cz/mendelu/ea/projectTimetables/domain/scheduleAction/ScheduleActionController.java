@@ -91,7 +91,7 @@ public class ScheduleActionController {
             description = "Update schedule action by ID."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "201", description = "Schedule action updated"),
+            @ApiResponse(responseCode = "202", description = "Schedule action updated"),
             @ApiResponse(responseCode = "404", description = "ScheduleAction not found"),
             @ApiResponse(responseCode = "400", description = "Attached classroom not found"),
             @ApiResponse(responseCode = "400", description = "Attached teacher not found"),

@@ -93,7 +93,7 @@ public class TeacherController {
             description = "Update one teacher by ID."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "201", description = "Teacher updated.")
+            @ApiResponse(responseCode = "202", description = "Teacher updated.")
     })
     @PutMapping(value = "/{id}", produces = "application/json")
     @ResponseStatus(HttpStatus.ACCEPTED)

@@ -94,7 +94,7 @@ public class SubjectController {
             description = "Update one subject by ID."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "201", description = "Subject updated.")
+            @ApiResponse(responseCode = "202", description = "Subject updated.")
     })
     @PutMapping(value = "/{id}", produces = "application/json")
     @ResponseStatus(HttpStatus.ACCEPTED)
