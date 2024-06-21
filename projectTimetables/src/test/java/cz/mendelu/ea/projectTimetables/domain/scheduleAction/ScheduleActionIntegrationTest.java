@@ -17,6 +17,7 @@ import java.time.LocalTime;
 import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.when;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.nullValue;
 
 @ActiveProfiles("test")
 @ExtendWith(SpringExtension.class)
@@ -80,8 +81,8 @@ public class ScheduleActionIntegrationTest {
         when()
                 .get("/scheduleActions/999")
         .then()
-                .statusCode(404);
-        //todo test body message
+                .statusCode(404)
+                .body("message", is("ScheduleAction not found"));
     }
 
     @Test
@@ -92,15 +93,22 @@ public class ScheduleActionIntegrationTest {
                 .statusCode(400);
     }
 
-//
-//    // todo test DELETE scheduleActions
-//    //  potreba smazat takovy predmet i ze vsech navazanych rozvrhovych akci
-////    @DeleteMapping("/{id}")
-////    @ResponseStatus(HttpStatus.NO_CONTENT)
-////    @Valid
-////    public void deleteSubject(@PathVariable String id) {
-////        // Delete the user in this method with the id.
-////    }
+
+    @Test
+    public void testDeleteById(){
+        when()
+                .delete("scheduleActions/1")
+                .then()
+                .statusCode(204);
+
+        when()
+                .get("scheduleActions/1")
+                .then()
+                .statusCode(404)
+                .body("message", is("ScheduleAction not found"));
+
+    }
+
 
     @Test
     public void testCreateNew(){
@@ -163,6 +171,76 @@ public class ScheduleActionIntegrationTest {
                 .when()
                 .post("/scheduleActions/")
                 .then()
+                .statusCode(400);
+    }
+
+    @Test
+    public void testUpdate(){
+        ScheduleActionRequest sa = new ScheduleActionRequest(1L,1L,1L,LocalTime.of(8,0), LocalTime.of(8,50), 4);
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(sa)
+                .when()
+                .put("scheduleActions/1")
+                .then()
+                .body("message", is(nullValue()))
+                .statusCode(202);
+    }
+
+    @Test
+    public void testUpdate_NotFound(){
+        ScheduleActionRequest sa = new ScheduleActionRequest(1L,1L,1L,LocalTime.of(8,0), LocalTime.of(8,50), 4);
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(sa)
+                .when()
+                .put("scheduleActions/999")
+                .then()
+                .statusCode(404)
+                .body("message", is("ScheduleAction not found"));
+    }
+
+    @Test
+    public void testUpdate_BadRequest_TeacherNotAvailable(){
+        ScheduleActionRequest sa = new ScheduleActionRequest(1L,1L,1L,LocalTime.of(9,0), LocalTime.of(9,50), 1);
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(sa)
+                .when()
+                .put("scheduleActions/1")
+                .then()
+                .statusCode(400)
+                .body("message", is("Teacher is not available in this time."));
+    }
+
+    @Test
+    public void testUpdate_BadRequest_ClassroomNotAvailable(){
+        ScheduleActionRequest sa = new ScheduleActionRequest(2L,1L,1L,LocalTime.of(8,0), LocalTime.of(8,50), 1);
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(sa)
+                .when()
+                .put("scheduleActions/5")
+                .then()
+                .statusCode(400)
+                .body("message", is("Classroom is not available in this time."));
+    }
+
+    @Test
+    public void testUpdate_WrongTimeException(){
+        ScheduleActionRequest sa = new ScheduleActionRequest(1L,1L,1L,LocalTime.of(10,0), LocalTime.of(8,50), 4);
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(sa)
+                .when()
+                .put("scheduleActions/1")
+                .then()
+                .body("message", is("Variable timeFrom must be before timeTo."))
                 .statusCode(400);
     }
 

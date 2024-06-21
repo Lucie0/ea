@@ -41,10 +41,10 @@ public class ScheduleActionService {
     public ScheduleAction createScheduleAction(ScheduleAction scheduleAction) {
 
         // ma ucitel volno v danou dobu a dni?
+        System.out.println(scheduleAction.getDayId());
+        System.out.println(repository.findAll());
         List<TimeFromTo> timeFromToListTeacher = getFreeTimeOfTeacherByDay(scheduleAction.getTeacher().getId(), scheduleAction.getDayId());
         if (!isFreeTimeForScheduleAction(timeFromToListTeacher, scheduleAction)){
-            //throw Exception
-            //todo jakou exception, aby to bylo poznat v response?
             throw new TeacherNotAvailableException();
         }
 
@@ -54,8 +54,6 @@ public class ScheduleActionService {
         List<TimeFromTo> timeFromToListClassroom = getFreeTimeOfClassroomByDay(scheduleAction.getClassroom().getId(), scheduleAction.getDayId());
 
         if (!isFreeTimeForScheduleAction(timeFromToListClassroom, scheduleAction)){
-            //throw Exception
-            // todo jakou exception?
             throw new ClassroomNotAvailableException();
         }
 
@@ -65,8 +63,25 @@ public class ScheduleActionService {
     }
 
     public ScheduleAction updateScheduleAction(Long id, ScheduleAction scheduleAction){
+        // ma ucitel volno v danou dobu a dni?
+        List<TimeFromTo> timeFromToListTeacher = getFreeTimeOfTeacherByDay(scheduleAction.getTeacher().getId(), scheduleAction.getDayId());
+        System.out.println(timeFromToListTeacher);
+        if (!isFreeTimeForScheduleAction(timeFromToListTeacher, scheduleAction)){
+            throw new TeacherNotAvailableException();
+        }
+
+//        System.out.println("Teacher OK");
+
+        // ma ucebna volno v danou dobu a dni?
+        List<TimeFromTo> timeFromToListClassroom = getFreeTimeOfClassroomByDay(scheduleAction.getClassroom().getId(), scheduleAction.getDayId());
+
+        if (!isFreeTimeForScheduleAction(timeFromToListClassroom, scheduleAction)){
+            throw new ClassroomNotAvailableException();
+        }
+
         scheduleAction.setId(id);
-        return createScheduleAction(scheduleAction);
+        return repository.save(scheduleAction);
+//        return scheduleAction;
     }
 
     public void deleteScheduleAction(Long id){
@@ -79,6 +94,8 @@ public class ScheduleActionService {
         // ulozit si podminky do samotneho vyrazu
         // a pak si to jen volat
 
+        System.out.println(list);
+
         // hledej, dokud nenajdes teoreticky spravny interval
         while ((i < list.size())
                 && (ChronoUnit.MINUTES.between(list.get(i).getTimeFrom(), scheduleAction.getTimeFrom()) >= 0)
@@ -86,6 +103,8 @@ public class ScheduleActionService {
         ) {
             i = i + 1;
         }
+
+        System.out.println(list.get(i));
 
         // kontrola, ze oba casy (FROM i TO) jsou UVNITR volneho intervalu
         return i < list.size()

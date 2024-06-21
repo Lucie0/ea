@@ -80,12 +80,12 @@ public class ScheduleActionController {
     @Valid
     public ObjectResponse<ScheduleActionResponse> getById(@PathVariable Long id) {
         return ObjectResponse.of(
-                scheduleActionService.getById(id).orElseThrow(() -> new NotFoundException("Schedule action not found")),
+                scheduleActionService.getById(id).orElseThrow(() -> new NotFoundException("ScheduleAction not found")),
                 ScheduleActionResponse::new
         );
     }
 
-    // todo test
+    // tested
     @Operation(
             summary = "Put schedule action",
             description = "Update schedule action by ID."
@@ -93,9 +93,9 @@ public class ScheduleActionController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "202", description = "Schedule action updated"),
             @ApiResponse(responseCode = "404", description = "ScheduleAction not found"),
-            @ApiResponse(responseCode = "400", description = "Attached classroom not found"),
-            @ApiResponse(responseCode = "400", description = "Attached teacher not found"),
-            @ApiResponse(responseCode = "400", description = "Attached subject not found"),
+            @ApiResponse(responseCode = "400", description = "Classroom not found"),
+            @ApiResponse(responseCode = "400", description = "Teacher not found"),
+            @ApiResponse(responseCode = "400", description = "Subject not found"),
             @ApiResponse(responseCode = "400", description = "Variable timeFrom must be before timeTo."),
     })
     @PutMapping(value = "/{id}", produces = "application/json")
@@ -103,8 +103,9 @@ public class ScheduleActionController {
     @Valid
     @Transactional
     public ObjectResponse<ScheduleActionResponse> updateClassroom(@PathVariable Long id, @RequestBody @Valid ScheduleActionRequest scheduleActionRequest) {
-        ScheduleAction scheduleAction = scheduleActionService.getById(id)
+        ScheduleAction scheduleAction1 = scheduleActionService.getById(id)
                 .orElseThrow(() -> new NotFoundException("ScheduleAction not found"));
+        ScheduleAction scheduleAction = new ScheduleAction();
         scheduleActionRequest.toScheduleAction(scheduleAction, classroomService, subjectService, teacherService);
 
         return ObjectResponse.of(
@@ -113,7 +114,7 @@ public class ScheduleActionController {
     }
 
     // DELETE scheduleAction
-    // todo test
+    // tested
     @Operation(
             summary = "Delete schedule action by ID",
             description = "Delete one schedule action by ID."

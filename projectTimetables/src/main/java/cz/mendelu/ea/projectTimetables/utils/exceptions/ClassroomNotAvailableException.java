@@ -10,6 +10,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 @Getter
 public class ClassroomNotAvailableException extends RuntimeException {
 
-    private final String message = "Classroom si not available in this time.";
+    private final String message = "Classroom is not available in this time.";
 
 }

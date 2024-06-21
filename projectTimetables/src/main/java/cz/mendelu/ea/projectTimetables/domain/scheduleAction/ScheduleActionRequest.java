@@ -62,7 +62,7 @@ public class ScheduleActionRequest {
             scheduleAction.setTimeFrom(this.getTimeFrom());
             scheduleAction.setTimeTo(this.getTimeTo());
         } else {
-            throw new WrongTimeException("Variable timeFrom must be before timeTo.");
+            throw new WrongTimeException();
         }
 
         scheduleAction.setDayId(numberOfDayOfWeek);
