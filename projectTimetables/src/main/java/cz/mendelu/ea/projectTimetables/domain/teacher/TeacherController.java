@@ -90,7 +90,7 @@ public class TeacherController {
         );
     }
 
-    // todo test
+    // tested
     @Operation(
             summary = "Put teacher by ID",
             description = "Update one teacher by ID."
@@ -112,9 +112,8 @@ public class TeacherController {
                 TeacherResponse::new);
     }
 
-//    // todo DELETE Teacher
-//    //  potreba smazat takovy predmet i ze vsech navazanych rozvrhovych akci
-    //todo test
+//    // DELETE Teacher
+    // tested
     @Operation(
             summary = "Delete teacher by ID",
             description = "Delete one teacher by ID and all connected schedule actions."
