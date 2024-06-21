@@ -68,8 +68,8 @@ public class ClassroomIntegrationTest {
         when()
                 .get("/classrooms/999")
         .then()
-                .statusCode(404);
-        // todo test body message
+                .statusCode(404)
+                .body("message", is("Classroom not found"));
     }
 
     @Test
@@ -80,13 +80,71 @@ public class ClassroomIntegrationTest {
                 .statusCode(400);
     }
 
-//
-//    // todo DELETE Subject
-//    //  potreba smazat takovy predmet i ze vsech navazanych rozvrhovych akci
-////    @DeleteMapping("/{id}")
-////    @ResponseStatus(HttpStatus.NO_CONTENT)
-////    @Valid
-////    public void deleteSubject(@PathVariable String id) {
-////        // Delete the user in this method with the id.
-////    }
+    @Test
+    public void testDeleteById(){
+        when()
+                .delete("/classrooms/1")
+       .then()
+                .statusCode(204);
+
+        // classroom deleted
+        when()
+                .get("/classrooms/1")
+        .then()
+                .statusCode(404)
+                .body("message", is("Classroom not found"));
+
+        //attached schedule actions deleted
+        when()
+                .get("scheduleActions/")
+        .then()
+                .statusCode(200)
+                .body("count", is(3));
+    }
+
+
+    @Test
+    public void testDeleteById_BadRequest(){
+        when()
+                .delete("/classrooms/e")
+                .then()
+                .statusCode(400);
+    }
+
+    @Test
+    public void testUpdate(){
+        ClassroomRequest c = new ClassroomRequest("updated", 1L, 1L, 361);
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(c)
+                .when()
+                .put("/classrooms/1")
+                .then()
+                .statusCode(202);
+
+        when()
+                .get("classrooms/1")
+                .then()
+                .statusCode(200)
+                .body("content.specification", is("updated"))
+                .body("content.type_id", is(1))
+                .body("content.purpose_id", is(1))
+                .body("content.capacity", is(361));
+    }
+
+    @Test
+    public void testUpdate_NotFound(){
+        ClassroomRequest c = new ClassroomRequest("updated", 1L, 1L, 361);
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(c)
+                .when()
+                .put("/classrooms/999")
+                .then()
+                .statusCode(404)
+                .body("message", is("Classroom not found"));
+
+    }
 }

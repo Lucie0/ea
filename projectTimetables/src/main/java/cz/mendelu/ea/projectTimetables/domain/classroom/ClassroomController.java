@@ -96,8 +96,6 @@ public class ClassroomController {
 
 
 //    DELETE Classroom
-//    //  todo test
-
     @Operation(
             summary = "Delete classroom by ID",
             description = "Delete one classroom by ID and all connected schedule actions."
@@ -111,13 +109,12 @@ public class ClassroomController {
         classroomService.deleteClassroom(id);
     }
 
-    // todo test
     @Operation(
             summary = "Put a classroom",
             description = "Update classroom by ID."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "201", description = "Classroom updated"),
+            @ApiResponse(responseCode = "202", description = "Classroom updated"),
             @ApiResponse(responseCode = "404", description = "Classroom not found")
     })
     @PutMapping(value = "/{id}", produces = "application/json")
