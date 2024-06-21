@@ -33,6 +33,7 @@ public class TeacherController {
 
     // endpoints
     //- GET seznamy
+    //tested
     @Operation(
             summary = "Get list of teachers",
             description = "Get list of teachers in the system."
@@ -49,6 +50,7 @@ public class TeacherController {
         );
     }
 
+    //tested
     @Operation(
             summary = "Get teacher by ID",
             description = "Get one teacher by ID."
@@ -67,6 +69,7 @@ public class TeacherController {
     }
 
     //- POST novy ucitel
+    //tested
     @Operation(
             summary = "Post new teacher",
             description = "Create new teacher."

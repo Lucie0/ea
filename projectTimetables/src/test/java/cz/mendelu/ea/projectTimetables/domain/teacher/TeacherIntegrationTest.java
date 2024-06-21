@@ -65,9 +65,8 @@ public class TeacherIntegrationTest {
         when()
                 .get("/teachers/999")
         .then()
-                .statusCode(404);
-        // todo
-//                .body("message", is("Teacher not found"));
+                .statusCode(404)
+                .body("message", is("Teacher not found"));
     }
 
     @Test
@@ -98,13 +97,95 @@ public class TeacherIntegrationTest {
                 .body("content.firstName", is("test_first_name"))
                 .body("content.lastName", is("test_last_name"));
     }
-//
-//    // todo DELETE Subject
-//    //  potreba smazat takovy predmet i ze vsech navazanych rozvrhovych akci
-////    @DeleteMapping("/{id}")
-////    @ResponseStatus(HttpStatus.NO_CONTENT)
-////    @Valid
-////    public void deleteSubject(@PathVariable String id) {
-////        // Delete the user in this method with the id.
-////    }
+
+    @Test
+    public void testCreateTeacher_BadRequest() {
+        var newTeacher = new TeacherRequest(null, "test_last_name");
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(newTeacher)
+                .when()
+                .post("/teachers")
+                .then()
+                .statusCode(400);
+    }
+
+    @Test
+    public void testUpdate(){
+        TeacherRequest teacherRequest = new TeacherRequest("updated", "updated");
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(teacherRequest)
+                .when()
+                .put("teachers/1")
+                .then()
+                .statusCode(202);
+
+        when()
+                .get("teachers/1")
+                .then()
+                .statusCode(200)
+                .body("content.firstName", is("updated"))
+                .body("content.lastName", is("updated"));
+    }
+    @Test
+    public void testUpdate_BadRequest(){
+        TeacherRequest teacherRequest = new TeacherRequest(null, "updated");
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(teacherRequest)
+                .when()
+                .put("teachers/1")
+                .then()
+                .statusCode(400);
+
+    }
+
+    @Test
+    public void testUpdate_NotFound(){
+        TeacherRequest teacherRequest = new TeacherRequest("updated", "updated");
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(teacherRequest)
+                .when()
+                .put("teachers/999")
+                .then()
+                .statusCode(404);
+
+    }
+
+    @Test
+    public void testDeleteTeacher(){
+        when()
+                .delete("/teachers/1")
+                .then()
+                .statusCode(204);
+
+        // teacher deleted
+        when()
+                .get("/teachers/1")
+                .then()
+                .statusCode(404)
+                .body("message", is("Teacher not found"));
+
+        //attached schedule actions deleted
+        when()
+                .get("scheduleActions/")
+                .then()
+                .statusCode(200)
+                .body("count", is(1));
+    }
+
+    @Test
+    public void testDeleteById_BadRequest(){
+        when()
+                .delete("/teachers/e")
+                .then()
+                .statusCode(400);
+    }
+
 }
