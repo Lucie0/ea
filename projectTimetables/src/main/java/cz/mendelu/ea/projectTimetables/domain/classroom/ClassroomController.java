@@ -54,7 +54,8 @@ public class ClassroomController {
     public ArrayResponse<ClassroomResponse> getAllClassrooms() {
         return ArrayResponse.of(
                 classroomService.getAllClassrooms(),
-                ClassroomResponse::new
+                ClassroomResponse::new,
+                null
         );
     }
 

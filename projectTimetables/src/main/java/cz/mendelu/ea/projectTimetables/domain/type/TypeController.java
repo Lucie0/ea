@@ -43,7 +43,8 @@ public class TypeController {
     public ArrayResponse<TypeResponse> getAllTypes() {
         return ArrayResponse.of(
                 typeService.getAllTypes(),
-                TypeResponse::new
+                TypeResponse::new,
+                null
         );
     }
 
@@ -79,7 +80,8 @@ public class TypeController {
     public ArrayResponse<TypeResponse> getTypeAutocomplete(@RequestParam("query") String searchString){
         return ArrayResponse.of(
                 typeService.getAutocomplete(searchString),
-                TypeResponse::new
+                TypeResponse::new,
+                null
         );
     }
 }

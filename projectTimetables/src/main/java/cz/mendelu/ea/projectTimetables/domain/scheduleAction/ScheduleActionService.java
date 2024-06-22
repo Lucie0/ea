@@ -9,6 +9,7 @@ import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.time.DayOfWeek;
+import java.time.Duration;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -94,7 +95,7 @@ public class ScheduleActionService {
         // ulozit si podminky do samotneho vyrazu
         // a pak si to jen volat
 
-        System.out.println(list);
+//        System.out.println(list);
 
         // hledej, dokud nenajdes teoreticky spravny interval
         while ((i < list.size())
@@ -104,7 +105,7 @@ public class ScheduleActionService {
             i = i + 1;
         }
 
-        System.out.println(list.get(i));
+//        System.out.println(list.get(i));
 
         // kontrola, ze oba casy (FROM i TO) jsou UVNITR volneho intervalu
         return i < list.size()
@@ -124,43 +125,15 @@ public class ScheduleActionService {
         return repository.getBySubjectId(subjectId);
     }
 
+    //tested
     public String getWorkloadOfTeacher(Long teacherId) {
-//        System.out.println(repository.getWorkloadOfTeacher(teacherId));
-//        ScheduleAction s = repository.getScheduleActionById(1L);
-//        Duration d = Duration.ofSeconds(1000);
-//        System.out.println(DurationFormatUtils.formatDuration(1000*1000, "HH:mm:ss", true));
-
         long secondsBetween = 0L;
         List<ScheduleAction> list = repository.getByTeacherId(teacherId);
-//        list.forEach(l -> System.out.println(l.getTimeFrom() + "," + l.getTimeTo()));
-
-//        LocalTime workload = LocalTime.of(0,0);
-//        List<LocalTime> d = new ArrayList<>();
 
         for (ScheduleAction l : list) {
             secondsBetween = secondsBetween + ChronoUnit.SECONDS.between(l.getTimeFrom(), l.getTimeTo());
-
-//            d.add(l.getTimeTo().minusMinutes(l.getTimeFrom().getMinute()).minusHours(l.getTimeFrom().getHour()));
         }
-
-//        long hours = secondsBetween / 60;
-
-
-//        Duration workload = Duration.ZERO;
-//        System.out.println(d);
-//        System.out.println(workload);
-//
-//        for (LocalTime localTime : d) {
-//            workload = workload.plusHours(localTime.getHour());
-//            workload = workload.plusMinutes(localTime.getMinute());
-//        }
-
-//        System.out.println(sum);
-//        System.out.println(sum.toHours() + ":" + sum.toMinutesPart() + ":" + sum.toSecondsPart());
-//        return LocalTime.of((int) workload.toHours(), workload.toMinutesPart(), workload.toSecondsPart());
         return DurationFormatUtils.formatDuration(secondsBetween * 1000, "HH:mm:ss", true);
-
-//        return workload;
     }
 
     public String getWorkloadOfClassroom(Long classroomId) {
@@ -216,17 +189,22 @@ public class ScheduleActionService {
         }
     }
 
-    public List<TimeFromTo> getFreeTimeOfTeacherByDay(Long teacherId, @Nullable Integer dayId) {
-        List<TimeFromTo> listTimeFromTo = new ArrayList<>();
-
-        if (dayId == null) {
-            for (int day = 1; day <= 7; day++) {
-                getFreeTimeByIdAndDayId(repository.getByTeacherIdAndDayIdOrderByTimeFromAsc(teacherId, day),listTimeFromTo, day);
-            }
-        } else {
-            getFreeTimeByIdAndDayId(repository.getByTeacherIdAndDayIdOrderByTimeFromAsc(teacherId, dayId),listTimeFromTo, dayId);
+    //tested
+    public Duration getAverageDurationOfEvent(List<ScheduleAction> scheduleActionList){
+        if (scheduleActionList.isEmpty()){
+            return Duration.ZERO;
         }
-        return listTimeFromTo;
+        return Duration.ofMinutes(getTotalHours(scheduleActionList).toMinutes()/scheduleActionList.size());
+    }
+
+    //tested
+    public Duration getTotalHours(List<ScheduleAction> scheduleActionList){
+        Duration d = Duration.ZERO;
+        for (ScheduleAction sa : scheduleActionList){
+            d = d.plusMinutes(ChronoUnit.MINUTES.between(sa.getTimeFrom(),sa.getTimeTo()));
+        }
+
+        return Duration.ofMinutes(d.toMinutes());
     }
 
 }

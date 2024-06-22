@@ -23,6 +23,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.Map;
+
 @RestController
 @RequestMapping("scheduleActions")
 @Validated
@@ -169,7 +172,8 @@ public class ScheduleActionController {
 
         return ArrayResponse.of(
                 scheduleActionService.getScheduleActionByTeacherId(teacherId),
-                ScheduleActionResponse::new
+                ScheduleActionResponse::new,
+                null
         );
     }
 
@@ -187,7 +191,8 @@ public class ScheduleActionController {
 
         return ArrayResponse.of(
                 scheduleActionService.getScheduleActionByClassroomId(classroomId),
-                ScheduleActionResponse::new
+                ScheduleActionResponse::new,
+                null
         );
     }
 
@@ -205,7 +210,8 @@ public class ScheduleActionController {
 
         return ArrayResponse.of(
                 scheduleActionService.getScheduleActionBySubjectId(subjectId),
-                ScheduleActionResponse::new
+                ScheduleActionResponse::new,
+                null
         );
     }
 

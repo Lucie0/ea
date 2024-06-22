@@ -43,7 +43,8 @@ public class PurposeController {
     public ArrayResponse<PurposeResponse> getAllTypes() {
         return ArrayResponse.of(
                 purposeService.getAllPurposes(),
-                PurposeResponse::new
+                PurposeResponse::new,
+                null
         );
     }
 
@@ -79,7 +80,8 @@ public class PurposeController {
     public ArrayResponse<PurposeResponse> getPurposeAutocomplete(@RequestParam("query") String searchString){
         return ArrayResponse.of(
                 purposeService.getAutocomplete(searchString),
-                PurposeResponse::new
+                PurposeResponse::new,
+                null
         );
     }
 }

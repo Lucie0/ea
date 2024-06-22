@@ -48,7 +48,8 @@ public class SubjectController {
     public ArrayResponse<SubjectResponse> getAllSubjects() {
         return ArrayResponse.of(
                 subjectService.getAllSubjects(),
-                SubjectResponse::new
+                SubjectResponse::new,
+                null
         );
     }
 

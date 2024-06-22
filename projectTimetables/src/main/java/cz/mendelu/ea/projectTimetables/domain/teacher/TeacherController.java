@@ -46,7 +46,8 @@ public class TeacherController {
     public ArrayResponse<TeacherResponse> getAllTeachers() {
         return ArrayResponse.of(
                 teacherService.getAllTeachers(),
-                TeacherResponse::new
+                TeacherResponse::new,
+                null
         );
     }
 
