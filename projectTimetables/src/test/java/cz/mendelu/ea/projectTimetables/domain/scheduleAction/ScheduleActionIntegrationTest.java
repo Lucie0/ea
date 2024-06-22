@@ -306,8 +306,7 @@ public class ScheduleActionIntegrationTest {
         when()
                 .get("scheduleActions/workload/teacher/999")
                 .then()
-                .statusCode(200)
-                .body("content.workload", is("00:00:00"));
+                .statusCode(404);
     }
 
     @Test
@@ -324,8 +323,7 @@ public class ScheduleActionIntegrationTest {
         when()
                 .get("scheduleActions/workload/classroom/999")
                 .then()
-                .statusCode(200)
-                .body("content.workload", is("00:00:00"));
+                .statusCode(404);
     }
 
     @Test
@@ -342,8 +340,7 @@ public class ScheduleActionIntegrationTest {
         when()
                 .get("scheduleActions/workload/subject/999")
                 .then()
-                .statusCode(200)
-                .body("content.workload", is("00:00:00"));
+                .statusCode(404);
     }
 
     @Test

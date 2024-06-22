@@ -1,9 +1,5 @@
 package cz.mendelu.ea.projectTimetables.domain.type;
 
-import cz.mendelu.ea.projectTimetables.domain.teacher.Teacher;
-import cz.mendelu.ea.projectTimetables.domain.teacher.TeacherRequest;
-import cz.mendelu.ea.projectTimetables.domain.teacher.TeacherResponse;
-import cz.mendelu.ea.projectTimetables.domain.teacher.TeacherService;
 import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import cz.mendelu.ea.projectTimetables.utils.response.ArrayResponse;
 import cz.mendelu.ea.projectTimetables.utils.response.ObjectResponse;
@@ -13,7 +9,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -35,6 +30,7 @@ public class TypeController {
     }
 
     // endpoints
+    //tested
     @Operation(
             summary = "Get all types.",
             description = "Get all types of classroom."
@@ -51,6 +47,25 @@ public class TypeController {
         );
     }
 
+    //tested
+    @Operation(
+            summary = "Get type by ID",
+            description = "Get one type by ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "type by ID")
+    })
+    @GetMapping(value = "/{id}", produces = "application/json")
+    @Valid
+    public ObjectResponse<TypeResponse> gettypeById(@PathVariable Long id){
+        Type t = typeService.getById(id).orElseThrow(() -> new NotFoundException("Type not found"));
+        return ObjectResponse.of(
+                t,
+                TypeResponse::new
+        );
+    }
+
+    //tested
     @Operation(
             summary = "Get autocomplete of type",
             description = "Get autocomplete of type based on string."
@@ -61,7 +76,7 @@ public class TypeController {
     @GetMapping(value = "/autocomplete", produces = "application/json")
     @ResponseBody
     @Valid
-    public ArrayResponse<TypeResponse> getTypeAutocomplete(@RequestParam String searchString){
+    public ArrayResponse<TypeResponse> getTypeAutocomplete(@RequestParam("query") String searchString){
         return ArrayResponse.of(
                 typeService.getAutocomplete(searchString),
                 TypeResponse::new
