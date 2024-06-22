@@ -43,9 +43,6 @@ public class ClassroomResponse {
         if (classroom.getType() != null) {
             this.type_id = classroom.getType().getId();
             this.type = classroom.getType().getName();
-        } else {
-//            this.type_id = null;
-//            this.type = "null";
         }
         this.capacity = classroom.getCapacity();
     }

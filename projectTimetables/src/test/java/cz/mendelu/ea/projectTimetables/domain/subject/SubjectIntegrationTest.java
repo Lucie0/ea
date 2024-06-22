@@ -124,7 +124,7 @@ public class SubjectIntegrationTest {
     }
 
     @Test
-    public void testDeleteSubjet(){
+    public void testDeleteSubject(){
         when()
                 .delete("subjects/1")
                 .then()

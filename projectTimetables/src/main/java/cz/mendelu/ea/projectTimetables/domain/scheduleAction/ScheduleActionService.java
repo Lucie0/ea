@@ -171,6 +171,21 @@ public class ScheduleActionService {
         return listTimeFromTo;
     }
 
+    // tested
+    public List<TimeFromTo> getFreeTimeOfTeacherByDay(Long teacherId, @Nullable Integer dayId) {
+        List<TimeFromTo> listTimeFromTo = new ArrayList<>();
+
+        if (dayId == null) {
+            for (int day = 1; day <= 7; day++) {
+                getFreeTimeByIdAndDayId(repository.getByTeacherIdAndDayIdOrderByTimeFromAsc(teacherId, day),listTimeFromTo, day);
+            }
+        } else {
+            getFreeTimeByIdAndDayId(repository.getByTeacherIdAndDayIdOrderByTimeFromAsc(teacherId, dayId),listTimeFromTo, dayId);
+        }
+        return listTimeFromTo;
+    }
+
+    // tested
     private void getFreeTimeByIdAndDayId(List<ScheduleAction> list, List<TimeFromTo> listTimeFromTo, Integer dayId) {
         LocalTime start = LocalTime.of(7, 0);
         LocalTime end = LocalTime.of(19, 0);

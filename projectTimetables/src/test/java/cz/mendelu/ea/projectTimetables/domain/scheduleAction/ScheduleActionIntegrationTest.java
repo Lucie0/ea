@@ -58,7 +58,9 @@ public class ScheduleActionIntegrationTest {
                 .body("items[1].timeFrom", is("09:00:00"))
                 .body("items[1].timeTo", is("09:45:00"))
                 .body("items[1].dayOfWeek", is("MONDAY"))
-                .body("count", is(5));
+                .body("count", is(5))
+                .body("stats.averageDurationOfEvent", is("00:57:00"))
+                .body("stats.totalHours", is("04:45:00"));
     }
 
     @Test

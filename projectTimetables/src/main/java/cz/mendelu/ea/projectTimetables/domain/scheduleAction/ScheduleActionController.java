@@ -18,6 +18,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Nullable;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
+import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -64,9 +65,16 @@ public class ScheduleActionController {
     @GetMapping(value = {"","/"}, produces = "application/json")
     @Valid
     public ArrayResponse<ScheduleActionResponse> getAllScheduleActions() {
+        List<ScheduleAction> list = scheduleActionService.getAllScheduleActions();
         return ArrayResponse.of(
-                scheduleActionService.getAllScheduleActions(),
-                ScheduleActionResponse::new
+                list,
+                ScheduleActionResponse::new,
+                Map.of(
+                        "averageDurationOfEvent",
+                        DurationFormatUtils.formatDuration(scheduleActionService.getAverageDurationOfEvent(list).toMillis(), "HH:mm:ss", true),
+                        "totalHours",
+                        DurationFormatUtils.formatDuration(scheduleActionService.getTotalHours(list).toMillis(), "HH:mm:ss", true)
+                )
         );
     }
 
