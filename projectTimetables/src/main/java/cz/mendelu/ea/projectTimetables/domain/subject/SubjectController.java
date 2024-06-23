@@ -78,14 +78,15 @@ public class SubjectController {
             description = "Create new subject."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "201", description = "Subject created.")
+            @ApiResponse(responseCode = "201", description = "Subject created."),
+            @ApiResponse(responseCode = "400", description = "Bad request")
     })
     @PostMapping(value = "", produces = "application/json")
     @ResponseStatus(HttpStatus.CREATED)
     @Valid
     public ObjectResponse<SubjectResponse> createSubject(@RequestBody @Valid SubjectRequest subjectRequest){
         Subject subject = new Subject();
-        subjectRequest.toSubject(subject, subjectService);
+        subjectRequest.toSubject(subject);
 
         return ObjectResponse.of(
                 subjectService.createSubject(subject),
@@ -99,16 +100,17 @@ public class SubjectController {
             description = "Update one subject by ID."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "202", description = "Subject updated.")
+            @ApiResponse(responseCode = "202", description = "Subject updated."),
+            @ApiResponse(responseCode = "404", description = "Subject not found"),
+            @ApiResponse(responseCode = "400", description = "Bad request")
     })
     @PutMapping(value = "/{id}", produces = "application/json")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    @Valid
     @Transactional
     public ObjectResponse<SubjectResponse> updateSubject(@PathVariable Long id, @RequestBody @Valid SubjectRequest subjectRequest) {
         Subject subject = subjectService.getSubjectById(id)
                 .orElseThrow(() -> new NotFoundException("Subject not found"));
-        subjectRequest.toSubject(subject, subjectService);
+        subjectRequest.toSubject(subject);
 
         return ObjectResponse.of(
                 subjectService.updateSubject(id, subject),

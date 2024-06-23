@@ -53,7 +53,7 @@ public class Classroom {
 
     @OneToMany(mappedBy = "classroom", cascade = CascadeType.REMOVE)
     @JsonIgnore
-    private List<ScheduleAction> scheduleActionList;
+    private List<ScheduleAction> scheduleActions;
 
     public Classroom(String specification, int capacity, Type type, Purpose purpose){
         this.specification = specification;

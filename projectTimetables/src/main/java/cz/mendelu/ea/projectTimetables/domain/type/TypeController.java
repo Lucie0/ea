@@ -54,7 +54,8 @@ public class TypeController {
             description = "Get one type by ID."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "type by ID")
+            @ApiResponse(responseCode = "200", description = "Type by ID"),
+            @ApiResponse(responseCode = "404", description = "Type not found"),
     })
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid

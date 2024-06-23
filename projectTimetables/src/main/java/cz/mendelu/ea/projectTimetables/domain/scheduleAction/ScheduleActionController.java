@@ -43,10 +43,12 @@ public class ScheduleActionController {
 
     // constructor with autowired
     @Autowired
-    public ScheduleActionController(ScheduleActionService scheduleActionService,
-                                    ClassroomService classroomService,
-                                    SubjectService subjectService,
-                                    TeacherService teacherService){
+    public ScheduleActionController(
+            ScheduleActionService scheduleActionService,
+            ClassroomService classroomService,
+            SubjectService subjectService,
+            TeacherService teacherService
+    ){
         this.scheduleActionService = scheduleActionService;
         this.subjectService = subjectService;
         this.classroomService = classroomService;
@@ -174,7 +176,7 @@ public class ScheduleActionController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "List of schedule actions of teacher with ID")
     })
-    @GetMapping(value = "/byTeacherId/{teacherId}", produces = "application/json")
+    @GetMapping(value = "/by-teacher-id/{teacherId}", produces = "application/json")
     @Valid
     public ArrayResponse<ScheduleActionResponse> getByTeacherId(@PathVariable Long teacherId) {
 
@@ -193,7 +195,7 @@ public class ScheduleActionController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "List of schedule actions of classroom with ID")
     })
-    @GetMapping(value = "/byClassroomId/{classroomId}", produces = "application/json")
+    @GetMapping(value = "/by-classroom-id/{classroomId}", produces = "application/json")
     @Valid
     public ArrayResponse<ScheduleActionResponse> getByClassroomId(@PathVariable Long classroomId) {
 
@@ -212,7 +214,7 @@ public class ScheduleActionController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "List of schedule actions of subject with ID")
     })
-    @GetMapping(value = "/bySubjectId/{subjectId}", produces = "application/json")
+    @GetMapping(value = "/by-subject-id/{subjectId}", produces = "application/json")
     @Valid
     public ArrayResponse<ScheduleActionResponse> getBySubjectId(@PathVariable Long subjectId) {
 

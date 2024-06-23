@@ -8,10 +8,8 @@ import org.hibernate.validator.constraints.Length;
 @Data
 public class TypeResponse {
 
-    @NotNull
     private Long id;
 
-    @NotNull
     private String name;
 
     public TypeResponse(Type type){

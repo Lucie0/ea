@@ -34,7 +34,11 @@ public class ClassroomController {
 
     // constructor with autowired
     @Autowired
-    public ClassroomController(ClassroomService classroomService, TypeService typeService, PurposeService purposeService){
+    public ClassroomController(
+            ClassroomService classroomService,
+            TypeService typeService,
+            PurposeService purposeService
+    ){
         this.classroomService = classroomService;
         this.typeService = typeService;
         this.purposeService = purposeService;
@@ -64,7 +68,8 @@ public class ClassroomController {
             description = "Get one classroom by ID."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Classroom by ID")
+            @ApiResponse(responseCode = "200", description = "Classroom by ID"),
+            @ApiResponse(responseCode = "404", description = "Classroom not found")
     })
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid
@@ -81,7 +86,9 @@ public class ClassroomController {
             description = "Create new classroom."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "201", description = "Classroom created")
+            @ApiResponse(responseCode = "201", description = "Classroom created"),
+            @ApiResponse(responseCode = "404", description = "Purpose not found"),
+            @ApiResponse(responseCode = "404", description = "Type not found")
     })
     @PostMapping(value = "", produces = "application/json")
     @ResponseStatus(HttpStatus.CREATED)
@@ -94,7 +101,6 @@ public class ClassroomController {
                 ClassroomResponse::new
         );
     }
-
 
 //    DELETE Classroom
     @Operation(
@@ -116,7 +122,9 @@ public class ClassroomController {
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "202", description = "Classroom updated"),
-            @ApiResponse(responseCode = "404", description = "Classroom not found")
+            @ApiResponse(responseCode = "404", description = "Classroom not found"),
+            @ApiResponse(responseCode = "404", description = "Purpose not found"),
+            @ApiResponse(responseCode = "404", description = "Type not found")
     })
     @PutMapping(value = "/{id}", produces = "application/json")
     @ResponseStatus(HttpStatus.ACCEPTED)

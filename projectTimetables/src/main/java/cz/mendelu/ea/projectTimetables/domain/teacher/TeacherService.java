@@ -8,6 +8,8 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 public class TeacherService {
@@ -22,10 +24,7 @@ public class TeacherService {
 
     // functions
     public List<Teacher> getAllTeachers(){
-        List<Teacher> list = new ArrayList<>();
-        repository.findAll().forEach(list::add);
-
-        return list;
+        return StreamSupport.stream(repository.findAll().spliterator(), false).collect(Collectors.toList());
     }
 
     public Optional<Teacher> getTeacherById(Long id){

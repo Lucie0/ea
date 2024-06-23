@@ -33,13 +33,13 @@ import java.time.LocalTime;
 public class ScheduleActionRequest {
 
     @NotNull
-    private Long teacher_id;
+    private Long teacherId;
 
     @NotNull
-    private Long subject_id;
+    private Long subjectId;
 
     @NotNull
-    private Long classroom_id;
+    private Long classroomId;
 
     @NotNull
     private LocalTime timeFrom;
@@ -54,9 +54,9 @@ public class ScheduleActionRequest {
 
     public void toScheduleAction(ScheduleAction scheduleAction, ClassroomService classroomService,
                                  SubjectService subjectService, TeacherService teacherService){
-        scheduleAction.setSubject(subjectService.getSubjectById(this.subject_id).orElseThrow(() -> new NotFoundException("Subject not found")));
-        scheduleAction.setClassroom(classroomService.getClassroomById(this.classroom_id).orElseThrow(() -> new NotFoundException("Classroom not found")));
-        scheduleAction.setTeacher(teacherService.getTeacherById(this.teacher_id).orElseThrow(() -> new NotFoundException("Teacher not found")));
+        scheduleAction.setSubject(subjectService.getSubjectById(this.subjectId).orElseThrow(() -> new NotFoundException("Subject not found")));
+        scheduleAction.setClassroom(classroomService.getClassroomById(this.classroomId).orElseThrow(() -> new NotFoundException("Classroom not found")));
+        scheduleAction.setTeacher(teacherService.getTeacherById(this.teacherId).orElseThrow(() -> new NotFoundException("Teacher not found")));
 
         if (this.getTimeFrom().isBefore(this.getTimeTo())){
             scheduleAction.setTimeFrom(this.getTimeFrom());

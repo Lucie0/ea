@@ -57,7 +57,8 @@ public class TeacherController {
             description = "Get one teacher by ID."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Teacher by ID.")
+            @ApiResponse(responseCode = "200", description = "Teacher by ID."),
+            @ApiResponse(responseCode = "404", description = "Teacher not found.")
     })
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid
@@ -76,7 +77,8 @@ public class TeacherController {
             description = "Create new teacher."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "201", description = "Teacher created.")
+            @ApiResponse(responseCode = "201", description = "Teacher created."),
+            @ApiResponse(responseCode = "400", description = "Bad request")
     })
     @PostMapping(value = {"","/"}, produces = "application/json")
     @ResponseStatus(HttpStatus.CREATED)

@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 public class ClassroomService {
@@ -21,10 +23,7 @@ public class ClassroomService {
 
     // fuctions
     public List<Classroom> getAllClassrooms(){
-        List<Classroom> list = new ArrayList<>();
-        repository.findAll().forEach(list::add);
-
-        return list;
+        return StreamSupport.stream(repository.findAll().spliterator(), false).collect(Collectors.toList());
     }
 
     public Optional<Classroom> getClassroomById(Long id) {

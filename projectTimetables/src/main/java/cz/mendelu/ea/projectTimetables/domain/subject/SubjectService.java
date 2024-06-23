@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 public class SubjectService {
@@ -21,10 +23,7 @@ public class SubjectService {
 
     // functions
     public List<Subject> getAllSubjects(){
-        List<Subject> list = new ArrayList<>();
-        repository.findAll().forEach(list::add);
-
-        return list;
+        return StreamSupport.stream(repository.findAll().spliterator(), false).collect(Collectors.toList());
     }
 
     public Optional<Subject> getSubjectById(Long id){

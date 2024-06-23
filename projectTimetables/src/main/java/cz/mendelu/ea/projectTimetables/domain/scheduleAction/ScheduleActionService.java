@@ -15,6 +15,8 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 public class ScheduleActionService {
@@ -29,10 +31,7 @@ public class ScheduleActionService {
 
     // functions
     public List<ScheduleAction> getAllScheduleActions() {
-        List<ScheduleAction> list = new ArrayList<>();
-        repository.findAll().forEach(list::add);
-
-        return list;
+        return StreamSupport.stream(repository.findAll().spliterator(), false).collect(Collectors.toList());
     }
 
     public Optional<ScheduleAction> getById(Long id) {
@@ -42,8 +41,8 @@ public class ScheduleActionService {
     public ScheduleAction createScheduleAction(ScheduleAction scheduleAction) {
 
         // ma ucitel volno v danou dobu a dni?
-        System.out.println(scheduleAction.getDayId());
-        System.out.println(repository.findAll());
+//        System.out.println(scheduleAction.getDayId());
+//        System.out.println(repository.findAll());
         List<TimeFromTo> timeFromToListTeacher = getFreeTimeOfTeacherByDay(scheduleAction.getTeacher().getId(), scheduleAction.getDayId());
         if (!isFreeTimeForScheduleAction(timeFromToListTeacher, scheduleAction)){
             throw new TeacherNotAvailableException();
@@ -66,7 +65,7 @@ public class ScheduleActionService {
     public ScheduleAction updateScheduleAction(Long id, ScheduleAction scheduleAction){
         // ma ucitel volno v danou dobu a dni?
         List<TimeFromTo> timeFromToListTeacher = getFreeTimeOfTeacherByDay(scheduleAction.getTeacher().getId(), scheduleAction.getDayId());
-        System.out.println(timeFromToListTeacher);
+//        System.out.println(timeFromToListTeacher);
         if (!isFreeTimeForScheduleAction(timeFromToListTeacher, scheduleAction)){
             throw new TeacherNotAvailableException();
         }

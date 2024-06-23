@@ -36,7 +36,7 @@ public class Teacher {
 
     @OneToMany(mappedBy = "teacher", cascade = CascadeType.REMOVE)
     @JsonIgnore
-    private List<ScheduleAction> scheduleActionList;
+    private List<ScheduleAction> scheduleActions;
 
     public Teacher(String firstName, String lastName){
         this.firstName = firstName;

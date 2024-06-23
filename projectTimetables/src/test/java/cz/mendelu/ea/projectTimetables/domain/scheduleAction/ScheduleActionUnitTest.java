@@ -25,7 +25,7 @@ public class ScheduleActionUnitTest {
             list.add(sa);
         }
 
-        System.out.println(list.size());
+//        System.out.println(list.size());
         ScheduleActionRepository repository = mock(ScheduleActionRepository.class);
         ScheduleActionService service = new ScheduleActionService(repository);
 
@@ -43,7 +43,7 @@ public class ScheduleActionUnitTest {
             list.add(sa);
         }
 
-        System.out.println(list.size());
+//        System.out.println(list.size());
         ScheduleActionRepository repository = mock(ScheduleActionRepository.class);
         ScheduleActionService service = new ScheduleActionService(repository);
 

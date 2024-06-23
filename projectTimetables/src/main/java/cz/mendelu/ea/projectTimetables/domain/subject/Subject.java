@@ -37,7 +37,7 @@ public class Subject {
 
     @OneToMany(mappedBy = "subject", cascade = CascadeType.REMOVE)
     @JsonIgnore
-    private List<ScheduleAction> scheduleActionList;
+    private List<ScheduleAction> scheduleActions;
 
     public Subject(String name, String code){
         this.name = name;

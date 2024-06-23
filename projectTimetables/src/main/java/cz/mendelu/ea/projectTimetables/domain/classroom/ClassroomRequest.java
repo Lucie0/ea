@@ -2,6 +2,7 @@ package cz.mendelu.ea.projectTimetables.domain.classroom;
 
 import cz.mendelu.ea.projectTimetables.domain.purpose.PurposeService;
 import cz.mendelu.ea.projectTimetables.domain.type.TypeService;
+import cz.mendelu.ea.projectTimetables.utils.exceptions.NotFoundException;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -14,11 +15,11 @@ public class ClassroomRequest {
 
     // poslucharna velka
     @NotNull
-    private Long type_id;
+    private Long typeId;
 
     // poslucharna
     @NotNull
-    private Long purpose_id;
+    private Long purposeId;
 
     // 400
     @NotNull
@@ -27,15 +28,15 @@ public class ClassroomRequest {
 
     public void toClassroom(Classroom classroom, TypeService typeService, PurposeService purposeService) {
         classroom.setCapacity(this.capacity);
-        classroom.setType(typeService.getById(this.type_id).orElse(null));
-        classroom.setPurpose(purposeService.getById(this.purpose_id).orElse(null));
+        classroom.setType(typeService.getById(this.typeId).orElseThrow(() -> new NotFoundException("Type not found")));
+        classroom.setPurpose(purposeService.getById(this.purposeId).orElseThrow(() -> new NotFoundException("Purpose not found")));
         classroom.setSpecification(this.specification);
     }
 
-    public ClassroomRequest(String specification, Long type_id, Long purpose_id, int capacity){
+    public ClassroomRequest(String specification, Long typeId, Long purposeId, int capacity){
         this.specification = specification;
-        this.type_id = type_id;
-        this.purpose_id = purpose_id;
+        this.typeId = typeId;
+        this.purposeId = purposeId;
         this.capacity = capacity;
     }
 }

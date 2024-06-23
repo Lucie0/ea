@@ -22,15 +22,14 @@ import java.time.LocalTime;
 @Data
 @NoArgsConstructor
 public class ScheduleActionResponse {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private Long id;
 
-    private Long teacher_id;
+    private Long teacherId;
 
-    private Long subject_id;
+    private Long subjectId;
 
-    private Long classroom_id;
+    private Long classroomId;
 
     private LocalTime timeFrom;
     private LocalTime timeTo;
@@ -39,9 +38,9 @@ public class ScheduleActionResponse {
 
     public ScheduleActionResponse(ScheduleAction scheduleAction){
         this.id = scheduleAction.getId();
-        this.teacher_id = scheduleAction.getTeacher().getId();
-        this.classroom_id = scheduleAction.getClassroom().getId();
-        this.subject_id = scheduleAction.getSubject().getId();
+        this.teacherId = scheduleAction.getTeacher().getId();
+        this.classroomId = scheduleAction.getClassroom().getId();
+        this.subjectId = scheduleAction.getSubject().getId();
         this.timeFrom = scheduleAction.getTimeFrom();
         this.timeTo = scheduleAction.getTimeTo();
         this.dayOfWeek = DayOfWeek.of(scheduleAction.getDayId());

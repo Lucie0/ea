@@ -45,8 +45,8 @@ public class ClassroomIntegrationTest {
                 .body("items[0].id", is(1))
                 .body("items[0].specification", is("Q01"))
                 .body("items[0].capacity", is(361))
-                .body("items[0].type_id", is(1))
-                .body("items[0].purpose_id", is(1))
+                .body("items[0].typeId", is(1))
+                .body("items[0].purposeId", is(1))
                 .body("count", is(78));
     }
 
@@ -59,8 +59,8 @@ public class ClassroomIntegrationTest {
                 .body("content.id", is(1))
                 .body("content.specification", is("Q01"))
                 .body("content.capacity", is(361))
-                .body("content.type_id", is(1))
-                .body("content.purpose_id", is(1));
+                .body("content.typeId", is(1))
+                .body("content.purposeId", is(1));
     }
 
     @Test
@@ -128,8 +128,8 @@ public class ClassroomIntegrationTest {
                 .then()
                 .statusCode(200)
                 .body("content.specification", is("updated"))
-                .body("content.type_id", is(1))
-                .body("content.purpose_id", is(1))
+                .body("content.typeId", is(1))
+                .body("content.purposeId", is(1))
                 .body("content.capacity", is(361));
     }
 

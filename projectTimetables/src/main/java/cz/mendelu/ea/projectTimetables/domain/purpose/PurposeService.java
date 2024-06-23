@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 public class PurposeService {
@@ -20,18 +22,11 @@ public class PurposeService {
 
     // functions
     public List<Purpose> getAllPurposes(){
-        List<Purpose> list = new ArrayList<>();
-        repository.findAll().forEach(list::add);
-
-        return list;
+        return StreamSupport.stream(repository.findAll().spliterator(), false).collect(Collectors.toList());
     }
 
     public List<Purpose> getAutocomplete(String searchString){
-        System.out.println(searchString);
-        List<Purpose> list = new ArrayList<>();
-        repository.findPurposeByNameContainsIgnoreCase(searchString).forEach(list::add);
-
-        return list;
+        return StreamSupport.stream(repository.findPurposeByNameContainsIgnoreCase(searchString).spliterator(), false).collect(Collectors.toList());
     }
 
     public Optional<Purpose> getById(Long id){

@@ -11,22 +11,18 @@ import org.hibernate.validator.constraints.Length;
 @Data
 public class ClassroomResponse {
 
-    @NotNull
     private Long id;
 
     // Q01
-    @NotNull
-    @Length(min = 3)
     private String specification;
 
     // poslucharna velka
-    private Long type_id;
+    private Long typeId;
 
     private String type = "";
 
     // poslucharna
-    @NotNull
-    private Long purpose_id;
+    private Long purposeId;
 
     private String purpose = "";
 
@@ -38,10 +34,10 @@ public class ClassroomResponse {
     public ClassroomResponse(Classroom classroom){
         this.id = classroom.getId();
         this.specification = classroom.getSpecification();
-        this.purpose_id = classroom.getPurpose().getId();
+        this.purposeId = classroom.getPurpose().getId();
         this.purpose = classroom.getPurpose().getName();
         if (classroom.getType() != null) {
-            this.type_id = classroom.getType().getId();
+            this.typeId = classroom.getType().getId();
             this.type = classroom.getType().getName();
         }
         this.capacity = classroom.getCapacity();

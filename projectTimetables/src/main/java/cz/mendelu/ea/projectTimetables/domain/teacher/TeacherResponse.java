@@ -9,15 +9,10 @@ import org.hibernate.validator.constraints.Length;
 @Data
 public class TeacherResponse {
 
-    @NotNull
     private Long id;
 
-    @NotNull
-    @Length(min = 3)
     private String firstName;
 
-    @NotNull
-    @Length(min = 2)
     private String lastName;
 
     // constructor

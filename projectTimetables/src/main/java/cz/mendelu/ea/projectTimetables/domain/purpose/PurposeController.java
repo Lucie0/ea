@@ -54,7 +54,8 @@ public class PurposeController {
             description = "Get one purpose by ID."
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Purpose by ID")
+            @ApiResponse(responseCode = "200", description = "Purpose by ID"),
+            @ApiResponse(responseCode = "404", description = "Purpose not found")
     })
     @GetMapping(value = "/{id}", produces = "application/json")
     @Valid

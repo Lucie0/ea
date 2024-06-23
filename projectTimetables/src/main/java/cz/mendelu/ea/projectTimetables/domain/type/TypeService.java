@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 public class TypeService {
@@ -20,18 +22,11 @@ public class TypeService {
 
     // functions
     public List<Type> getAllTypes(){
-        List<Type> list = new ArrayList<>();
-        repository.findAll().forEach(list::add);
-
-        return list;
+        return StreamSupport.stream(repository.findAll().spliterator(), false).collect(Collectors.toList());
     }
 
     public List<Type> getAutocomplete(String searchString){
-//        System.out.println(searchString);
-        List<Type> list = new ArrayList<>();
-        repository.findTypeByNameContainsIgnoreCase(searchString).forEach(list::add);
-
-        return list;
+        return StreamSupport.stream(repository.findTypeByNameContainsIgnoreCase(searchString).spliterator(), false).collect(Collectors.toList());
     }
 
     public Optional<Type> getById(Long id){

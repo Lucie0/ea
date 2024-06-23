@@ -8,15 +8,12 @@ import lombok.Data;
 
 @Data
 public class SubjectResponse {
-    @NotNull
     private Long id;
 
     // Formalni jazyky a prekladace
-    @NotNull
     private String name;
 
     // EBC-FJP
-    @NotNull
     private String code;
 
     // constructor

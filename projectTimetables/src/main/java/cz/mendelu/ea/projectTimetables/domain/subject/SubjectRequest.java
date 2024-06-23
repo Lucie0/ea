@@ -22,7 +22,7 @@ public class SubjectRequest {
     private String code;
 
     // to Subject
-    public void toSubject(Subject subject, SubjectService subjectService){
+    public void toSubject(Subject subject){
         subject.setId(-1L);
         subject.setName(this.name);
         subject.setCode(this.code);
