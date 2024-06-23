@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 @AllArgsConstructor
 @Getter
 public class WrongTimeException extends RuntimeException {
-    // todo jakou exception, aby se to odrazilo v response??
 
     private final String message = "Variable timeFrom must be before timeTo.";
 

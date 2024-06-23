@@ -1,5 +1,7 @@
 package cz.mendelu.ea.projectTimetables.domain.scheduleAction;
 
+import cz.mendelu.ea.projectTimetables.config.Principal;
+import cz.mendelu.ea.projectTimetables.config.PrincipalFactory;
 import cz.mendelu.ea.projectTimetables.domain.classroom.Classroom;
 import cz.mendelu.ea.projectTimetables.domain.classroom.ClassroomService;
 import cz.mendelu.ea.projectTimetables.domain.freeTime.FreeTimeResponse;
@@ -20,7 +22,11 @@ import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,6 +46,7 @@ public class ScheduleActionController {
     private final ClassroomService classroomService;
     private final SubjectService subjectService;
     private final TeacherService teacherService;
+    private final PrincipalFactory principalFactory;
 
     // constructor with autowired
     @Autowired
@@ -47,12 +54,14 @@ public class ScheduleActionController {
             ScheduleActionService scheduleActionService,
             ClassroomService classroomService,
             SubjectService subjectService,
-            TeacherService teacherService
+            TeacherService teacherService,
+            PrincipalFactory principalFactory
     ){
         this.scheduleActionService = scheduleActionService;
         this.subjectService = subjectService;
         this.classroomService = classroomService;
         this.teacherService = teacherService;
+        this.principalFactory = principalFactory;
     }
 
     // endpoints
@@ -66,7 +75,9 @@ public class ScheduleActionController {
     })
     @GetMapping(value = {"","/"}, produces = "application/json")
     @Valid
+    @Cacheable("scheduleActions")
     public ArrayResponse<ScheduleActionResponse> getAllScheduleActions() {
+
         List<ScheduleAction> list = scheduleActionService.getAllScheduleActions();
         return ArrayResponse.of(
                 list,
@@ -113,7 +124,6 @@ public class ScheduleActionController {
     })
     @PutMapping(value = "/{id}", produces = "application/json")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    @Valid
     @Transactional
     public ObjectResponse<ScheduleActionResponse> updateClassroom(@PathVariable Long id, @RequestBody @Valid ScheduleActionRequest scheduleActionRequest) {
         ScheduleAction scheduleAction1 = scheduleActionService.getById(id)
@@ -137,7 +147,13 @@ public class ScheduleActionController {
     })
     @DeleteMapping(value = "/{id}", produces = "application/json")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteScheduleAction(@PathVariable Long id) {
+    public void deleteScheduleAction(
+            @PathVariable Long id,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        Principal principal = principalFactory.of(jwt);
+        System.out.println("Current user: " + principal.getName());
+
         scheduleActionService.deleteScheduleAction(id);
     }
 
@@ -156,7 +172,14 @@ public class ScheduleActionController {
     @PostMapping(value = {"", "/"}, produces = "application/json")
     @Valid
     @ResponseStatus(HttpStatus.CREATED)
-    public ObjectResponse<ScheduleActionResponse> createNew(@RequestBody @Valid ScheduleActionRequest scheduleActionRequest){
+    @CacheEvict(value = "scheduleActions")
+    public ObjectResponse<ScheduleActionResponse> createNew(
+            @RequestBody @Valid ScheduleActionRequest scheduleActionRequest,
+            @AuthenticationPrincipal Jwt jwt
+    ){
+        Principal principal = principalFactory.of(jwt);
+        System.out.println("Current user: " + principal.getName());
+
         ScheduleAction scheduleAction = new ScheduleAction();
         scheduleActionRequest.toScheduleAction(scheduleAction, classroomService, subjectService, teacherService);
 
@@ -225,7 +248,7 @@ public class ScheduleActionController {
         );
     }
 
-    // todo average (as variable) workload of teachers
+    // to do average (as variable) workload of teachers
     //tested
     @Operation(
             summary = "Get workload of teacher by teacherID",
@@ -247,7 +270,7 @@ public class ScheduleActionController {
         );
     }
 
-    // todo average worklaod of classroom
+    // to do average worklaod of classroom
     //tested
     @Operation(
             summary = "Get workload of classroom by classroomID",
@@ -269,7 +292,6 @@ public class ScheduleActionController {
         );
     }
 
-    // todo average workload of subject
     //tested
     @Operation(
             summary = "Get workload of subject by subjectID",

@@ -12,7 +12,7 @@ public class WorkloadResponse {
 //    private Duration workload;
     private String workload;
 
-    // todo swagger, lze nejak definovat, ze je to string v danem formatu?
+    // to do swagger, lze nejak definovat, ze je to string v danem formatu?
     public WorkloadResponse(String workload){
         this.workload = workload;
     }

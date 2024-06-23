@@ -2,6 +2,7 @@ package cz.mendelu.ea.projectTimetables;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cache.annotation.EnableCaching;
 
 // todo
 
@@ -15,6 +16,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 // performance testy
 
 @SpringBootApplication
+@EnableCaching
 public class ProjectTimetablesApplication {
 
 	public static void main(String[] args) {

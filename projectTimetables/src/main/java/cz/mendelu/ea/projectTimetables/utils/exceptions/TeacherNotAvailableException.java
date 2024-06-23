@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 public class TeacherNotAvailableException extends RuntimeException {
 
 //    private int code;
-    // todo enum na kody?
+    // enum na kody?
 
     private final String message = "Teacher is not available in this time.";
 

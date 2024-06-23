@@ -90,7 +90,7 @@ public class ScheduleActionService {
 
     private boolean isFreeTimeForScheduleAction(List<TimeFromTo> list, ScheduleAction scheduleAction){
         int i = 0;
-        // todo predelat do predicate?
+        // to do predelat do predicate?
         // ulozit si podminky do samotneho vyrazu
         // a pak si to jen volat
 

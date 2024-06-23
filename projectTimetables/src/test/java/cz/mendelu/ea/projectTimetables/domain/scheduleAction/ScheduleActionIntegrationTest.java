@@ -1,11 +1,13 @@
 package cz.mendelu.ea.projectTimetables.domain.scheduleAction;
 
 
+import cz.mendelu.ea.projectTimetables.utils.AuthHelper;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
@@ -31,6 +33,9 @@ public class ScheduleActionIntegrationTest {
 
     @LocalServerPort
     private int port;
+
+    @Autowired
+    private AuthHelper auth;
 
     @BeforeEach
     public void configureRestAssured() {
@@ -98,7 +103,10 @@ public class ScheduleActionIntegrationTest {
 
     @Test
     public void testDeleteById(){
-        when()
+        var user = auth.login("admin");
+        given()
+                .auth().oauth2(user)
+        .when()
                 .delete("scheduleActions/1")
                 .then()
                 .statusCode(204);
@@ -110,13 +118,23 @@ public class ScheduleActionIntegrationTest {
                 .body("message", is("ScheduleAction not found"));
 
     }
+    @Test
+    public void testDeleteById_Unauthorized(){
+        when()
+                .delete("scheduleActions/1")
+                .then()
+                .statusCode(401);
+    }
 
 
     @Test
     public void testCreateNew(){
+        var user = auth.login("admin");
+
         var newScheduleAction = new ScheduleActionRequest(1L,1L,1L, LocalTime.of(7,0), LocalTime.of(7,50), 4);
 
         given()
+                .auth().oauth2(user)
                 .contentType(ContentType.JSON)
                 .body(newScheduleAction)
         .when()
@@ -138,10 +156,40 @@ public class ScheduleActionIntegrationTest {
     }
 
     @Test
+    public void testCreateNew_Unauthorized(){
+        var newScheduleAction = new ScheduleActionRequest(1L,1L,1L, LocalTime.of(7,0), LocalTime.of(7,50), 4);
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(newScheduleAction)
+                .when()
+                .post("/scheduleActions/")
+                .then()
+                .statusCode(401);
+    }
+
+    @Test
+    public void testCreateNew_Forbidden(){
+        var user = auth.login("teacher");
+        var newScheduleAction = new ScheduleActionRequest(1L,1L,1L, LocalTime.of(7,0), LocalTime.of(7,50), 4);
+
+        given()
+                .auth().oauth2(user)
+                .contentType(ContentType.JSON)
+                .body(newScheduleAction)
+        .when()
+                .post("/scheduleActions/")
+         .then()
+                .statusCode(403);
+    }
+
+    @Test
     public void testCreateNew_BadRequest(){
+        var user = auth.login("admin");
         var newScheduleAction = new ScheduleActionRequest(null,1L,1L, LocalTime.of(7,0), LocalTime.of(7,50), 4);
 
         given()
+                .auth().oauth2(user)
                 .contentType(ContentType.JSON)
                 .body(newScheduleAction)
         .when()
@@ -152,9 +200,11 @@ public class ScheduleActionIntegrationTest {
 
     @Test
     public void testCreateNew_BadRequest2(){
+        var user = auth.login("admin");
         var newScheduleAction = new ScheduleActionRequest(1L,1L,1L, LocalTime.of(7,0), LocalTime.of(7,50), 0);
 
         given()
+                .auth().oauth2(user)
                 .contentType(ContentType.JSON)
                 .body(newScheduleAction)
                 .when()
@@ -165,9 +215,11 @@ public class ScheduleActionIntegrationTest {
 
     @Test
     public void testCreateNew_BadRequest3(){
+        var user = auth.login("admin");
         var newScheduleAction = new ScheduleActionRequest(1L,1L,1L, LocalTime.of(7,0), LocalTime.of(7,50), 8);
 
         given()
+                .auth().oauth2(user)
                 .contentType(ContentType.JSON)
                 .body(newScheduleAction)
                 .when()

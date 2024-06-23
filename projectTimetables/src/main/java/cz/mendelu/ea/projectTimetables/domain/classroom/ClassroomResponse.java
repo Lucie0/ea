@@ -6,8 +6,6 @@ import lombok.Data;
 import org.hibernate.validator.constraints.Length;
 
 
-// todo: je to OKAY? Mit id i popisek?
-
 @Data
 public class ClassroomResponse {
 

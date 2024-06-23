@@ -47,6 +47,12 @@ dependencies {
 	testImplementation 'io.rest-assured:spring-mock-mvc'
 	testImplementation 'org.junit.jupiter:junit-jupiter-engine'
 
+	// security
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation "org.springframework.security:spring-security-oauth2-jose"
+	implementation 'org.springframework.security:spring-security-oauth2-resource-server'
+	implementation 'com.bucket4j:bucket4j-core:8.1.+'
+
 
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
